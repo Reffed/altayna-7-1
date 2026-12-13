@@ -55,6 +55,7 @@
     if (wishOn) hero.querySelector('.actions')?.insertAdjacentHTML('afterend', '<p class="wish-hint">✦ Нажмите на небо — загадайте желание</p>');
     if (wishOn) hero.addEventListener('click', e => {
       if (e.target.closest('a, button, .header')) return;
+      if (document.documentElement.classList.contains('day')) { document.dispatchEvent(new CustomEvent('alt:daysky', { detail: { x: e.clientX, y: e.clientY } })); return; }
       wish(e.clientX, e.clientY);
       if (!localStorage.getItem('alt_wish')) {
         localStorage.setItem('alt_wish', '1');

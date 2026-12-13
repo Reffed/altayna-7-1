@@ -62,3 +62,6 @@ html.intro .header { opacity: 0; }
 .wish-trail { position: fixed; width: 493px; height: 1px; margin-top: -.5px; transform-origin: 0 50%; z-index: 94; pointer-events: none;
   background: linear-gradient(90deg, rgba(255,240,200,0) 0%, rgba(255,240,200,.35) 45%, rgba(255,246,218,.85) 100%);
   box-shadow: 0 0 6px 1px rgba(255,226,150,.45); border-radius: 1px; }
+
+/* п.3 Днём падающих звёзд нет — и подсказки «загадайте желание» тоже */
+html.day .wish-hint { display: none; }
