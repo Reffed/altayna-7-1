@@ -65,3 +65,6 @@ html.intro .header { opacity: 0; }
 
 /* п.3 Днём падающих звёзд нет — и подсказки «загадайте желание» тоже */
 html.day .wish-hint { display: none; }
+
+/* п.5 Подписи к фотографиям убраны (все фото — бренда; подписи появятся в статьях журнала). В подвале — без «Фото Алтая — Алтайна» */
+.photo-credit, .footer .credits { display: none !important; }
