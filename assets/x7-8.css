@@ -7,6 +7,7 @@ html.intro.x78-ready body::before { display: none; }
 html.intro { overflow: hidden; }
 
 .x78 { position: fixed; inset: 0; z-index: 400; overflow: hidden; cursor: pointer; }
+.x78.go { pointer-events: none; cursor: auto; }   /* туман расходится — клики сразу проходят к сайту */
 .x78 .x78-dark { position: absolute; inset: 0; background: #050608; transition: opacity 1.4s ease; }
 .x78 .x78-mist { position: absolute; inset: 0;   /* туман-подложка всегда под чёрным: чёрное тает — проступает туман */
   background: radial-gradient(85% 75% at 50% 45%, #B9C3CB 0%, #8E9BA7 55%, #6C7986 100%); }
@@ -68,3 +69,13 @@ html.day .wish-hint { display: none; }
 
 /* п.5 Подписи к фотографиям убраны (все фото — бренда; подписи появятся в статьях журнала). В подвале — без «Фото Алтая — Алтайна» */
 .photo-credit, .footer .credits { display: none !important; }
+
+/* п.9 Читаемость днём: мягкое локальное затемнение только за текстом первого экрана, пейзаж вокруг остаётся ярким */
+html.day .hero .content::before { content: ''; position: absolute; z-index: -1; pointer-events: none;
+  left: -14%; top: 70px; width: min(1180px, 112%); height: calc(100% - 150px);
+  background: radial-gradient(ellipse 58% 62% at 34% 50%, rgba(8,26,54,.5) 0%, rgba(8,26,54,.32) 45%, rgba(8,26,54,.12) 72%, rgba(8,26,54,0) 100%);
+  filter: blur(14px); }
+/* «Журнал об Алтае» днём — полупрозрачная тёмная подложка, не теряется на светлых камнях */
+html.day .hero .btn.ghost { background: rgba(12,30,58,.36); border-color: rgba(255,255,255,.4); color: #fff;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@media (max-width: 560px) { html.day .hero .content::before { left: -30%; width: 160%; top: 90px; height: calc(100% - 170px); } }

@@ -119,7 +119,7 @@ const pages = {
     const bg = $('.hero .bg'), bubbles = document.querySelectorAll('.bubble');
     // фон первого экрана неподвижен: сдвиг скриптом при быстрой прокрутке дрожит
     const rot = $('#rot');
-    if (rot && !still) { const words = ['работающая', 'действенная', 'натуральная', 'алтайская']; let wi = 0;
+    if (rot && !still) { const words = ['силу', 'чистоту', 'заботу', 'тепло']; let wi = 0;
       setInterval(() => { rot.classList.add('out'); setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('out'); }, 350); }, 2400); }
     const tabs = $('#lineTabs'), view = $('#lineView');
     if (tabs) { let cur = 'norm';
