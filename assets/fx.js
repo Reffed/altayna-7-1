@@ -68,7 +68,11 @@
     const w = document.createElement('div'); w.className = 'wish'; w.style.left = x + 'px'; w.style.top = y + 'px';
     const ang = 18 + Math.random() * 20; document.body.appendChild(w);
     w.animate([{ transform: `rotate(${ang}deg) translateX(-40px) scaleX(.1)`, opacity: 0 }, { opacity: 1, offset: .25 },
-      { transform: `rotate(${ang}deg) translateX(300px) scaleX(1)`, opacity: 0 }], { duration: 1000, easing: 'cubic-bezier(.2,.6,.3,1)' }).onfinish = () => w.remove();
+      { transform: `rotate(${ang}deg) translateX(300px) scaleX(1)`, opacity: 0 }], { duration: 1330, easing: 'cubic-bezier(.2,.6,.3,1)' }).onfinish = () => w.remove();
+    const tr = document.createElement('div'); tr.className = 'wish-trail'; tr.style.left = x + 'px'; tr.style.top = y + 'px'; document.body.appendChild(tr);
+    tr.animate([{ transform: `rotate(${ang}deg) translateX(-23px)`, clipPath: 'inset(0 100% 0 0)' }, { transform: `rotate(${ang}deg) translateX(-23px)`, clipPath: 'inset(0 0 0 0)' }],
+      { duration: 1330, easing: 'cubic-bezier(.2,.6,.3,1)', fill: 'forwards' });
+    tr.animate([{ opacity: 1 }, { opacity: 1, offset: .4 }, { opacity: 0 }], { duration: 2700, easing: 'ease-in' }).onfinish = () => tr.remove();
     for (let i = 0; i < 8; i++) setTimeout(() => dust(x + (Math.random() - .5) * 30, y + (Math.random() - .5) * 30), i * 40);
   }
 

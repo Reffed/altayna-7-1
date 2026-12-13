@@ -57,3 +57,8 @@ html.intro .header { opacity: 0; }
 .header { transition: opacity 1.2s ease .5s; }
 
 @media (max-width: 560px) { .x78 .x78-f { width: 260vw; height: 130vh; } .x78-logo { width: 82vw; } }
+
+/* п.2 Падающая звезда: тонкий светящийся след вдоль пути, постепенно гаснет (полёт замедлен в fx.js через build7x) */
+.wish-trail { position: fixed; width: 493px; height: 1px; margin-top: -.5px; transform-origin: 0 50%; z-index: 94; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,240,200,0) 0%, rgba(255,240,200,.35) 45%, rgba(255,246,218,.85) 100%);
+  box-shadow: 0 0 6px 1px rgba(255,226,150,.45); border-radius: 1px; }
