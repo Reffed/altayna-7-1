@@ -1,9 +1,9 @@
-window.ALT_MODE = 'both';
+(window.ALT_MODES = window.ALT_MODES || {})['7-8-p3'] = 'both';
 /* п.3 «Сайт.docx» — дневная пасхалка: клик по дневному небу (событие alt:daysky из fx.js 7.8).
-   window.ALT_MODE: 'bird' — вдалеке пролетает птица-кратка из логотипа; 'glare' — солнечный блик;
+   режим ALT_MODES['7-8-p3']: 'bird' — вдалеке пролетает птица-кратка из логотипа; 'glare' — солнечный блик;
    'both' — блик, а каждый третий клик — птица (ВЫБРАНО 2026-12-14, вошло в 7.8). Никаких подсказок посетителю. */
 (() => {
-  const MODE = window.ALT_MODE || 'bird';
+  const MODE = (window.ALT_MODES || {})['7-8-p3'] || 'bird';
   const BIRD = 'M189 6 Q196 4.5 202.3 13 Q208.6 4.5 215.6 6';   // та же кратка, что в логотипе
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let clicks = 0, birds = 0;
