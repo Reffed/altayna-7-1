@@ -277,17 +277,17 @@ const pages = {
   article() {
     const p = POSTS.find(x => x.id === qs.get('id')) || POSTS[0];
     document.title = p.title + ' — Журнал Алтайны';
-    const rel = { tour: 'ruki-pit', kalina: 'syv-dry', katun: 'krem-norm', chuysky: 'nogi-vos', belukha: 'eye-lift', grechikha: 'krem-norm' }[p.id];
+    const rel = { tour: 'ruki-pit', kalina: 'syv-dry', katun: 'krem-norm', chuysky: 'nogi-vos', belukha: 'eye-lift', grechikha: 'krem-norm', formula15: 'syv-lift', penka6: 'penka-norm', natural995: 'krem-norm' }[p.id];
     const pr = byId(rel), l = lineOf(pr.line);
     $('#article').innerHTML = `
       <div class="crumbs"><a href="journal.html">Журнал об Алтае</a> / ${p.rubric}</div>
       <div class="eyebrow" style="margin-top:28px">${p.rubric}</div>
       <h1 style="font-size:clamp(2.3rem,5vw,3.8rem)">${esc(p.title)}</h1>
-      <p>${p.date} · ${p.read} чтения</p>
+      <p>${p.draft ? 'Статья готовится' : p.date + ' · ' + p.read + ' чтения'}</p>
       <div class="cover">${coverOf(p, 'art')}</div>
       <p class="lead">${esc(p.lead)}</p>
-      ${p.body.map(([h, t]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>`).join('')}
-      <div class="video"><div><div class="play">▶</div>Место для видео из поездки<br><span style="opacity:.8;font-size:.9rem">VK Видео, RUTUBE или YouTube</span></div></div>
+      ${p.draft ? p13draft(p.draft) : ''}${p.body.map(([h, t]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>`).join('')}
+      <div class="video"${p.draft ? ' style="display:none"' : ''}><div><div class="play">▶</div>Место для видео из поездки<br><span style="opacity:.8;font-size:.9rem">VK Видео, RUTUBE или YouTube</span></div></div>
       <div class="panel" style="display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center;--c:${l.color}">
         <a href="product.html?id=${pr.id}"><img src="${pr.img}" alt="" style="border-radius:16px;aspect-ratio:481/600;object-fit:cover"></a>
         <div><div class="eyebrow" style="margin-bottom:4px">Алтай в баночке</div><a href="product.html?id=${pr.id}" style="font-weight:600;text-decoration:none;color:var(--blue-deep)">${esc(pr.name)} · ${l.short}</a>
