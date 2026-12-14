@@ -12,7 +12,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const user = () => store.get('user', null);
 
 // бонусы
-const LEVELS = [{ name: 'Росток', from: 0, pct: 5 }, { name: 'Кедр', from: 15000, pct: 7 }, { name: 'Белуха', from: 40000, pct: 10 }];
+const LEVELS = [{ name: 'Росток', from: 0, pct: 5 }, { name: 'Кедр', from: 15000, pct: 10 }, { name: 'Белуха', from: 40000, pct: 15 }];
 const WELCOME = 300, MAX_SHARE = 0.25, FREE_SHIP = 2500, SHIP = 300;
 const levelOf = s => [...LEVELS].reverse().find(l => s >= l.from);
 const nextLevel = s => LEVELS.find(l => l.from > s);
@@ -239,7 +239,7 @@ const pages = {
     const box = $('#acc'), u = user();
     if (!u) {
       box.innerHTML = `<div class="two-col" style="padding-bottom:0"><form class="panel" id="reg"><h2>Вход и регистрация</h2>
-        <p>Получите ${WELCOME} бонусов за регистрацию и кешбэк до 10% с каждой покупки.</p>
+        <p>Получите ${WELCOME} бонусов за регистрацию и кешбэк до 15% с каждой покупки.</p>
         <label for="rn">Имя</label><input id="rn" required placeholder="Анна">
         <label for="re">Email или телефон</label><input id="re" required placeholder="anna@mail.ru">
         <button class="btn" style="margin-top:18px">Войти</button>
