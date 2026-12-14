@@ -119,7 +119,7 @@ pages.product = function () {
   box.innerHTML = `
     <div class="gallery reveal">
       <div class="g-main"><img id="gMain" src="${p.img}" alt="${esc(p.name)}">${p.hit ? '<span class="tag">Хит</span>' : ''}</div>
-      <div class="g-thumbs"><button class="on" data-src="${p.img}"><img src="${p.img}" alt=""></button><button data-src="${l.photo}"><img src="${l.photo}" alt="Линейка ${esc(l.short)}"></button></div>
+      <div class="g-thumbs"><button class="on" data-src="${p.img}"><img src="${p.img}" alt=""></button>${(p.gallery || []).map(([g, t]) => `<button class="studio" data-fit="studio" data-src="${g}" title="${t}"><img src="${g}" alt="${t}"></button>`).join('')}<button data-src="${l.photo}"><img src="${l.photo}" alt="Линейка ${esc(l.short)}"></button></div>
     </div>
     <div class="p-info reveal d1">
       <a class="eyebrow p-line" href="catalog.html?line=${l.id}" style="color:${l.color}">${l.short} · ${l.name}</a>
@@ -158,7 +158,7 @@ pages.product = function () {
   const sb = $('#stickyBuy');
   new IntersectionObserver(e => sb.classList.toggle('show', !e[0].isIntersecting && e[0].boundingClientRect.top < 0)).observe($('#pBuy'));
   box.querySelector('.g-thumbs').onclick = e => { const b = e.target.closest('button'); if (!b) return;
-    box.querySelectorAll('.g-thumbs button').forEach(x => x.classList.toggle('on', x === b)); $('#gMain').src = b.dataset.src; };
+    box.querySelectorAll('.g-thumbs button').forEach(x => x.classList.toggle('on', x === b)); $('#gMain').src = b.dataset.src; $('#gMain').alt = b.title || p.name; box.querySelector('.g-main').classList.toggle('studio', b.dataset.fit === 'studio'); };
   box.querySelector('.p-tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return;
     box.querySelectorAll('.p-tabs button').forEach(x => x.classList.toggle('on', x === b));
     box.querySelectorAll('.p-tab').forEach(t => t.hidden = t.id !== b.dataset.tab); };

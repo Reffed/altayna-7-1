@@ -43,7 +43,7 @@ const PRODUCTS = [
   { id: 'syv-dry', line: 'dry', type: 'face', name: 'Сыворотка для лица', vol: '50 мл', price: 990, img: 'img/syvorotka_face_suh.webp', hit: true },
   { id: 'penka-lift', line: 'lift', type: 'face', name: 'Пенка для умывания', vol: '150 мл', price: 690, img: 'img/penka_face_lif.webp' },
   { id: 'krem-lift', line: 'lift', type: 'face', name: 'Крем для лица', vol: '50 мл', price: 950, img: 'img/krem_face_lif.webp' },
-  { id: 'syv-lift', line: 'lift', type: 'face', name: 'Сыворотка для лица', vol: '50 мл', price: 1090, img: 'img/syvorotka_face_lif.webp', hit: true },
+  { id: 'syv-lift', line: 'lift', type: 'face', name: 'Сыворотка для лица', vol: '50 мл', price: 1090, img: 'img/syvorotka_face_lif.webp', hit: true, gallery: [['img/syv-lift-1.webp', 'Флакон'], ['img/syv-lift-2.webp', 'Флакон и коробка'], ['img/syv-lift-3.webp', 'Флакон и коробка, сбоку'], ['img/syv-lift-4.webp', 'Текстура']] },
   { id: 'eye-lift', line: 'lift', type: 'face', name: 'Крем для кожи вокруг глаз', vol: '15 мл', price: 790, img: 'img/krem_vokrug_glaz_lif.webp', hit: true },
   { id: 'ruki-light', line: 'body', type: 'hands', name: 'Крем для рук лёгкий увлажняющий', vol: '50 мл', price: 390, img: 'img/krem_dlya_ruk_l_uvl.webp' },
   { id: 'ruki-uvl', line: 'body', type: 'hands', name: 'Крем для рук увлажняющий', vol: '50 мл', price: 390, img: 'img/krem_dlya_ruk_uvl.webp' },
