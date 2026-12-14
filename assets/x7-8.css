@@ -79,3 +79,11 @@ html.day .hero .content::before { content: ''; position: absolute; z-index: -1; 
 html.day .hero .btn.ghost { background: rgba(12,30,58,.36); border-color: rgba(255,255,255,.4); color: #fff;
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 @media (max-width: 560px) { html.day .hero .content::before { left: -30%; width: 160%; top: 90px; height: calc(100% - 170px); } }
+
+
+/* Стрелки-SVG вместо символов «→ ← ↘ ›» (в Manrope их нет — съезжали вниз на Windows/телефонах) */
+svg.ic-arr { display: inline-block; width: .9em; height: .9em; vertical-align: -.1em; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; overflow: visible; flex: none; position: static; }
+.arr svg.ic-arr { width: 1.05em; height: 1.05em; vertical-align: 0; }
+.car-btn { display: grid; place-items: center; }
+.car-btn svg.ic-arr { width: 1.1em; height: 1.1em; vertical-align: 0; }
