@@ -101,7 +101,7 @@
     const list = []; let n; while ((n = w.nextNode())) list.push(n);
     for (const t of list) {
       const frag = document.createDocumentFragment();
-      for (const part of t.nodeValue.split(RE_ALL)) {
+      for (const part of t.nodeValue.replace(/ ([→←↘›])/g, '\u00a0$1').split(RE_ALL)) {  // неразрывный пробел: стрелка не уходит одна на новую строку
         if (!part) continue;
         if (P[part]) { const tpl = document.createElement('template'); tpl.innerHTML = svg(part); frag.appendChild(tpl.content.firstChild); }
         else frag.appendChild(document.createTextNode(part));

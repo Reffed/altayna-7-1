@@ -63,7 +63,7 @@ pages.catalog = function () {
     f1.innerHTML = [{ id: 'all', short: 'Все средства', name: 'Четыре линейки', color: '#1C2650' }, ...LINES].map(l => `
       <button class="lt ${l.id === line ? 'on' : ''}" data-l="${l.id}" style="--c:${l.color}">
         ${l.photo ? `<img src="${l.photo}" alt="" loading="lazy">` : '<span class="lt-all">✦</span>'}
-        <span class="lt-t"><b>${l.short}</b><small>${l.id === 'all' ? PRODUCTS.length + ' средств' : PRODUCTS.filter(p => p.line === l.id).length + ' · ' + esc(l.name)}</small></span>
+        <span class="lt-t"><b>${l.short}${l.id === 'all' ? '' : `<em class="lt-n">${PRODUCTS.filter(p => p.line === l.id).length}</em>`}</b><small>${l.id === 'all' ? PRODUCTS.length + ' средств' : esc(l.name)}</small></span>
       </button>`).join('');
   };
   const list = () => {
@@ -87,7 +87,7 @@ pages.catalog = function () {
     if (line === 'all' && type === 'all' && sort === 'pop') {
       g.className = 'shelves';
       g.innerHTML = LINES.map(l => `<section class="shelf" style="--c:${l.color};--tint:${l.tint}">
-        <div class="shelf-h"><div><span class="dot"></span><h2>${l.short}</h2><p>${esc(l.name)} · ${l.ingr.map(i => i[0]).join(', ')}</p></div>
+        <div class="shelf-h"><div><span class="dot"></span><h2>${l.short}</h2><p class="p14"><span class="sh-sub">${esc(l.name)}</span><span class="sh-ingr"> · ${l.ingr.map(i => i[0]).join(', ')}</span></p></div>
           <div class="shelf-a"><button class="link-all" data-l="${l.id}">Вся линейка →</button><div class="car-btns" id="sb-${l.id}"></div></div></div>
         <div class="track" id="st-${l.id}"><button class="shelf-cover link-all" data-l="${l.id}"><img src="${l.photo}" alt="" loading="lazy"><span><b>${l.short}</b>${esc(l.about)}<i>Смотреть линейку →</i></span></button>${PRODUCTS.filter(p => p.line === l.id).sort((a, b) => (infoOf(a).step || 9) - (infoOf(b).step || 9)).map(card).join('')}</div>
       </section>`).join('');

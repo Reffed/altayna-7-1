@@ -125,16 +125,16 @@ const pages = {
     if (tabs) { let cur = 'norm';
       const draw = () => {
         const l = lineOf(cur);
-        tabs.innerHTML = LINES.map(x => `<button class="tab ${x.id === cur ? 'on' : ''}" style="--c:${x.color}" data-l="${x.id}">${x.name}</button>`).join('');
+        tabs.innerHTML = LINES.map(x => `<button class="tab t14 ${x.id === cur ? 'on' : ''}" style="--c:${x.color}" data-l="${x.id}"><b>${x.short}</b><small>${x.name}</small></button>`).join('');
         view.style.setProperty('--c', l.color);
-        view.innerHTML = `<div class="line-photo fade-swap"><img src="${l.photo}" alt="Линейка ${esc(l.name)}"></div>
-          <div class="line-info fade-swap"><h3>${l.name}</h3><p>${l.about}</p>
+        view.innerHTML = `<div class="line-photo fade-swap"><img src="${l.photo}" alt="Линейка ${esc(l.short)}"></div>
+          <div class="line-info fade-swap"><h3 class="h14">${l.short}</h3><div class="ln-sub">${l.name}</div><p>${l.about}</p>
             <div class="ingr">${l.ingr.map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join('')}</div>
             <div class="head-row" style="margin-bottom:12px"><b class="sub-h">Средства линейки</b><div class="car-btns" id="lineBtns"></div></div>
             <div class="track" id="lineTrack">${PRODUCTS.filter(p => p.line === cur).map(card).join('')}</div></div>`;
         carouselBtns('#lineTrack', '#lineBtns');
       };
-      tabs.onclick = e => { if (e.target.dataset.l) { cur = e.target.dataset.l; draw(); } };
+      tabs.onclick = e => { const t = e.target.closest('[data-l]'); if (t) { cur = t.dataset.l; draw(); } };
       draw(); }
     if ($('#hitTrack')) { $('#hitTrack').innerHTML = PRODUCTS.filter(p => p.hit).concat(PRODUCTS.filter(p => !p.hit && p.line === 'body').slice(0, 2)).map(card).join(''); carouselBtns('#hitTrack', '#hitBtns'); }
     const row = $('#berryRow'), bt = $('#berryText');
@@ -172,7 +172,7 @@ const pages = {
     $('#product').innerHTML = `
       <div class="gallery reveal"><img src="${p.img}" alt="${esc(p.name)}"></div>
       <div class="reveal d1">
-        <div class="eyebrow" style="color:${l.color}">${l.name}</div>
+        <div class="eyebrow" style="color:${l.color}">${l.short} · ${l.name}</div>
         <h1>${esc(p.name)}</h1>
         <p style="font-size:1.1rem">${l.about} Объём ${p.vol}.</p>
         <div class="ingr">${l.ingr.map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join('')}</div>
