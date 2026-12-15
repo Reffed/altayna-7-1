@@ -107,8 +107,8 @@ pages.catalog = function () {
 // ---------- карточка товара ----------
 pages.product = function () {
   const p = byId(qs.get('id')) || PRODUCTS[1], l = lineOf(p.line), u = user(), pct = levelOf(u?.spent || 0).pct, inf = infoOf(p);
-  document.title = p.name + ' · ' + l.short + ' — Алтайна';
-  $('#crumb').textContent = p.name;
+  document.title = fullName(p) + ' — Алтайна';
+  $('#crumb').textContent = fullName(p);
   let q = 1;
   const box = $('#product');
   box.classList.add('p7');
@@ -123,7 +123,7 @@ pages.product = function () {
     </div>
     <div class="p-info reveal d1">
       <a class="eyebrow p-line" href="catalog.html?line=${l.id}" style="color:${l.color}">${l.short} · ${l.name}</a>
-      <h1>${esc(p.name)}</h1>
+      <h1 class="p21-h">${esc(fullName(p, false))}<span class="p21-vol">, ${p.vol}</span></h1>
       <div class="p-meta"><span>${p.vol}</span>${inf.step ? `<span>Шаг ${inf.step} · ${inf.stepName}</span>` : ''}<span>Сделано на Алтае</span></div>
       <p class="p-lead">${inf.desc}</p>
       <div class="p-buy" id="pBuy">
@@ -154,7 +154,7 @@ pages.product = function () {
     $('#ritualAdd').onclick = () => { ritual.forEach(([x]) => cart.add(x.id, 1)); toast(`Ритуал «${l.short}» в корзине: ${ritual.length} средства`); };
   }
   // липкая кнопка на телефоне
-  document.body.insertAdjacentHTML('beforeend', `<div class="sticky-buy" id="stickyBuy"><div><b>${esc(p.name)}</b><span>${rub(p.price)} · ${p.vol}</span></div><button class="btn" id="buy2">В корзину</button></div>`);
+  document.body.insertAdjacentHTML('beforeend', `<div class="sticky-buy" id="stickyBuy"><div><b>${esc(fullName(p, false))}</b><span>${rub(p.price)} · ${p.vol}</span></div><button class="btn" id="buy2">В корзину</button></div>`);
   const sb = $('#stickyBuy');
   new IntersectionObserver(e => sb.classList.toggle('show', !e[0].isIntersecting && e[0].boundingClientRect.top < 0)).observe($('#pBuy'));
   box.querySelector('.g-thumbs').onclick = e => { const b = e.target.closest('button'); if (!b) return;

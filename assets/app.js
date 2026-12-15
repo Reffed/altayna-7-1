@@ -26,7 +26,7 @@ const cart = {
   sum() { return this.items().reduce((s, a) => s + (byId(a.id)?.price || 0) * a.q, 0); },
 };
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
-function addToCart(id, q = 1) { cart.add(id, q); const p = byId(id); toast('В корзине: ' + p.name + ' · ' + lineOf(p.line).short); }
+function addToCart(id, q = 1) { cart.add(id, q); const p = byId(id); toast('В корзине: ' + fullName(p)); }
 
 // ---------- иллюстрации в стиле упаковки (горы + закат) ----------
 function rand(seed) { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
@@ -201,8 +201,8 @@ const pages = {
       const total = sum - useB + ship, pct = levelOf(u?.spent || 0).pct, earn = Math.floor((sum - useB) * pct / 100);
       box.innerHTML = `<div class="panel">${items.map(a => { const p = byId(a.id), l = lineOf(p.line); return `
         <div class="li"><a href="product.html?id=${p.id}"><img src="${p.img}" alt=""></a>
-          <div><a href="product.html?id=${p.id}" style="text-decoration:none;font-weight:600;color:var(--blue-deep)">${esc(p.name)}</a>
-          <div style="font-size:.85rem;color:${l.color};font-weight:600">${l.short} · ${p.vol}</div><button class="link-btn" data-del="${p.id}">Удалить</button></div>
+          <div><a href="product.html?id=${p.id}" style="text-decoration:none;font-weight:600;color:var(--blue-deep)">${esc(fullName(p))}</a>
+          <div style="font-size:.85rem;color:${l.color};font-weight:600">${p.line === 'body' ? l.short : l.name}</div><button class="link-btn" data-del="${p.id}">Удалить</button></div>
           <div style="text-align:right"><div class="qty"><button data-m="${p.id}">−</button><span>${a.q}</span><button data-p="${p.id}">+</button></div><div class="price" style="margin-top:6px">${rub(p.price * a.q)}</div></div>
         </div>`; }).join('')}</div>
       <form class="panel" id="co"><h3>Оформление</h3>
