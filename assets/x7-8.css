@@ -97,3 +97,11 @@ svg.ic-arr { display: inline-block; width: .9em; height: .9em; vertical-align: -
 .g-thumbs button { flex: none; }
 .g-thumbs button.studio { background: #fff; }
 .g-thumbs button.studio img { object-fit: contain; padding: 4px; }
+
+/* 2026-12-16 «убери обрезку везде» (Кирилл): тексты не обрезаем многоточием и не ограничиваем числом строк — переносим целиком, ровность держат отступы */
+.lt-t small { display: block; -webkit-line-clamp: unset; overflow: visible; line-height: 1.35; margin-top: 2px; }
+@media (max-width: 900px) {
+  .lt-t small { -webkit-line-clamp: unset; }
+  .crumbs { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; padding-bottom: 4px; }
+  .sticky-buy b { white-space: normal; overflow: visible; text-overflow: clip; }
+}
