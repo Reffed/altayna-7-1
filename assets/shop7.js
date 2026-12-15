@@ -139,7 +139,7 @@ pages.product = function () {
       <div class="p-tabs" role="tablist">
         <button class="on" data-tab="t1">Состав</button><button data-tab="t2">Как применять</button><button data-tab="t3">О линейке</button>
       </div>
-      <div class="p-tab" id="t1"><div class="ingr">${l.ingr.map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join('')}</div></div>
+      <div class="p-tab" id="t1">${p22Tab(p, l)}</div>
       <div class="p-tab" id="t2" hidden><p>${inf.use}</p><p class="p-note">Перед первым применением проверьте средство на небольшом участке кожи.</p></div>
       <div class="p-tab" id="t3" hidden><p>${esc(l.about)}</p><a class="btn small blue" href="catalog.html?line=${l.id}">Все средства линейки «${l.short}»</a></div>
     </div>`;
