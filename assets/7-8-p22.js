@@ -2,7 +2,7 @@
 /* п.22 «Сайт.docx» — состав по трём блокам (А «Друг под другом», выбор 2026-12-16):
    Сила Алтая — экстракты ИМЕННО этого средства (из полного состава) с описаниями растений сайта (P15.PL);
    Сила науки — активы этого средства (находятся в полном составе по словарю ACT); описания — заготовки «✎ описание готовит бренд» (решение Кирилла);
-   Полный состав — свёрнут, по клику. Источник: страницы средств в магазине бренда glavparfumer.ru (16.12.2026), опечатки сайта исправлены
+   Полный состав — свёрнут, по клику; пока заглушка lorem (LABEL — тексты с этикеток от бренда). Растения/активы найдены по составам со стороннего магазина glavparfumer.ru (16.12.2026, НЕ сайт бренда), опечатки сайта исправлены
    (собрат→сорбат, безоат→бензоат, …); латинский INCI с этикеток — когда пришлёт бренд (заменить строки в INCI).
    Бренд впишет описание актива — поле text в ACT; описание растения без текста (прополис) — в PLX. */
 (() => {
@@ -27,6 +27,10 @@
   // экстракты: слово в составе → ключ растения (описания — P15.PL)
   const PLANT = [['брусник', 'brusnika'], ['гречих', 'grechiha'], ['кедр', 'kedr'], ['прополис', 'propolis'], ['землян', 'zemlyanika'], ['облепих', 'oblepiha'],
     ['калин', 'kalina'], ['ромашк', 'romashka'], ['жимолост', 'zhimolost'], ['пихт', 'pihta'], ['донник', 'donnik'], ['шиповник', 'shipovnik'], ['черник', 'chernika'], ['клюкв', 'klyukva']];
+  // Полный состав на сайте: ТОЛЬКО с этикеток от бренда (Кирилл 2026-12-16). Пока нет — заглушка lorem.
+  // INCI выше — со стороннего магазина glavparfumer.ru (НЕ бренд), только чтобы найти растения и активы; на сайт не выводим.
+  const LABEL = {};   // 'krem-lift': 'Aqua, …' — текст с этикетки от бренда
+  const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.';
   const PLX = { propolis: ['Прополис', null] };   // растения/компоненты без описания на сайте: [название, текст или null]
   // активы «Сила науки»: [как ищем в составе, название на сайте, описание (null — заготовка)]
   const ACT = [
@@ -54,6 +58,6 @@
         <div class="ingr">${plants.map(k => PL[k] ? card(PL[k][0], PL[k][1], 'описание') : card((PLX[k] || [k])[0], (PLX[k] || [])[1], 'описание')).join('')}</div></section>
       <section class="p22-sec p22-sci"><h4><span>Сила науки</span><small>современные активные компоненты</small></h4>
         <div class="ingr p22-acts">${acts.map(([, n, t]) => card(n, t, 'описание')).join('')}</div></section>
-      <details class="p22-inci"><summary>Полный состав <small>все ингредиенты по порядку</small></summary><p>${inci}.</p></details>`;
+      <details class="p22-inci"><summary>Полный состав <small>все ингредиенты по порядку</small></summary><p${LABEL[p.id] ? '' : ' class="p22-lorem"'}>${LABEL[p.id] || LOREM}</p>${LABEL[p.id] ? '' : draft('состав по этикетке')}</details>`;
   };
 })();

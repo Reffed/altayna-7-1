@@ -16,3 +16,5 @@ html.night .p22-acts > div { border-left-color: var(--gold-soft, #E9C46A) !impor
 .p22-inci[open] summary::after { transform: rotate(180deg); }
 .p22-inci summary small { font-weight: 400; font-size: .85rem; color: var(--ink-dim); }
 .p22-inci p { margin: 0 0 16px; font-size: .92rem; line-height: 1.65; color: var(--ink-dim); }
+.p22-inci .p22-draft { margin: 0 0 16px; }
+.p22-lorem { font-style: italic; }
