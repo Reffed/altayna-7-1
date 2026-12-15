@@ -157,8 +157,7 @@ pages.product = function () {
   document.body.insertAdjacentHTML('beforeend', `<div class="sticky-buy" id="stickyBuy"><div><b>${esc(fullName(p, false))}</b><span>${rub(p.price)} · ${p.vol}</span></div><button class="btn" id="buy2">В корзину</button></div>`);
   const sb = $('#stickyBuy');
   new IntersectionObserver(e => sb.classList.toggle('show', !e[0].isIntersecting && e[0].boundingClientRect.top < 0)).observe($('#pBuy'));
-  box.querySelector('.g-thumbs').onclick = e => { const b = e.target.closest('button'); if (!b) return;
-    box.querySelectorAll('.g-thumbs button').forEach(x => x.classList.toggle('on', x === b)); $('#gMain').src = b.dataset.src; $('#gMain').alt = b.title || p.name; box.querySelector('.g-main').classList.toggle('studio', b.dataset.fit === 'studio'); };
+  p23Init(box, p);
   box.querySelector('.p-tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return;
     box.querySelectorAll('.p-tabs button').forEach(x => x.classList.toggle('on', x === b));
     box.querySelectorAll('.p-tab').forEach(t => t.hidden = t.id !== b.dataset.tab); };
