@@ -41,6 +41,16 @@
   };
   const LINKS = { 2: [[0, 1]], 3: [[0, 1], [1, 2]], 4: [[0, 1], [1, 2], [2, 3]] };
   const KIND = { penka: 0, krem: 1, syv: 2, eye: 0, ruki: 1, nogi: 2 };
+  // связи между звёздами — тонкие золотые дуги с точками, как прежний узор у пузырей (fx.js «созвездие у ягод»); изгиб чередуется
+  const curve = ([x0, y0], [x1, y1], i) => {
+    const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, k = (i % 2 ? -1 : 1) * Math.min(34, L * .22);
+    const cx = (x0 + x1) / 2 - dy / L * k, cy = (y0 + y1) / 2 + dx / L * k;      // контрольная точка — вбок от середины
+    const mx = (x0 + 2 * cx + x1) / 4, my = (y0 + 2 * cy + y1) / 4;                // середина дуги
+    const qx = (x0 * 9 + 6 * cx + x1) / 16, qy = (y0 * 9 + 6 * cy + y1) / 16;     // четверть дуги
+    const ox = -dy / L * (k > 0 ? 9 : -9), oy = dx / L * (k > 0 ? 9 : -9);
+    return `<path class="c15-link" d="M${x0} ${y0} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x1} ${y1}" pathLength="1" style="--d:${i * .25}s"/>` +
+      `<circle class="c15-dot" cx="${(mx + ox).toFixed(1)}" cy="${(my + oy).toFixed(1)}" r="1.5"/><circle class="c15-dot" cx="${(qx - ox * .8).toFixed(1)}" cy="${(qy - oy * .8).toFixed(1)}" r="1"/>`;
+  };
   const STAR = 'M0,-11 L3,-3 L11,0 L3,3 L0,11 L-3,3 L-11,0 L-3,-3 Z';
   const word = n => n % 10 === 1 && n % 100 !== 11 ? 'средство' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'средства' : 'средств');
   const withPlant = k => PRODUCTS.filter(p => (COMP[p.id] || []).includes(k));
@@ -75,7 +85,7 @@
       const html = `<div class="c15-slide" style="--c:${l.color}">
         <a class="c15-prod" href="product.html?id=${p.id}"><img src="${p.img}" alt=""><span><small>Созвездие средства</small><b>${esc(p.name)}</b><i>${p.line === 'body' ? l.short : 'линейка «' + l.short + '»'} · ${p.vol}</i></span></a>
         <svg viewBox="0 0 400 240" role="group" aria-label="Растения в составе: ${ks.map(k => PL[k][0]).join(', ')}">
-          ${LINKS[ks.length].map(([a, b]) => `<line x1="${pts[a][0]}" y1="${pts[a][1]}" x2="${pts[b][0]}" y2="${pts[b][1]}"/>`).join('')}
+          ${LINKS[ks.length].map(([a, b], i) => curve(pts[a], pts[b], i)).join('')}
           ${ks.map((k, j) => { const [x, y] = pts[j]; return `<g class="c15-star" data-k="${k}" tabindex="0" role="button" aria-label="${PL[k][0]}" transform="translate(${x} ${y})" style="--d:${j * 0.12}s">
             <g class="c15-in"><circle class="c15-hit" r="34"/><circle class="c15-glow" r="16"/><path class="c15-shape" d="${STAR}"/>${B && B[k] ? `<image class="c15-bimg" href="${B[k]}" x="-27" y="-27" width="54" height="54"/>` : ''}<text y="${y < 120 ? (B ? -42 : -26) : (B ? 54 : 38)}">${PL[k][0]}</text></g></g>`; }).join('')}
         </svg></div>`;

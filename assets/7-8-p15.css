@@ -64,3 +64,24 @@
   .c15-bar { flex-wrap: wrap; gap: 10px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .c15-slide, .c15-in, .c15-slide line { animation: none !important; stroke-dashoffset: 0; } }
+
+/* связи — золотые дуги с точками (как прежний узор у пузырей), прорисовываются плавно */
+.c15-slide path.c15-link { fill: none; stroke: var(--gold, #C9A227); stroke-width: .8; opacity: .65;
+  stroke-dasharray: 1; stroke-dashoffset: 1; animation: c15curve 1.8s calc(.2s + var(--d, 0s)) ease-in-out forwards; }
+.c15-slide .c15-dot { fill: var(--gold, #C9A227); opacity: 0; animation: c15dot .8s 1.4s ease forwards; }
+@keyframes c15curve { to { stroke-dashoffset: 0; } }
+@keyframes c15dot { to { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .c15-slide path.c15-link { animation: none; stroke-dashoffset: 0; } .c15-slide .c15-dot { animation: none; opacity: .8; } }
+
+/* текст не обрезается: плашка средства не шире блока, длинное название переносится; блок режет только по бокам (для анимации смены), не по высоте */
+.c15-view { overflow: visible; overflow-x: clip; }
+.c15-prod { max-width: calc(100% - 12px); text-align: left; }
+.c15-prod span { min-width: 0; }
+.c15-prod b { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .c15-prod { gap: 10px; padding: 5px 14px 5px 5px; }
+  .c15-prod img { width: 44px; height: 44px; flex: none; }
+  .c15-prod b { font-size: .95rem; line-height: 1.2; }
+  .c15-prod small { font-size: .6rem; }
+  .c15-prod i { font-size: .74rem; }
+}
