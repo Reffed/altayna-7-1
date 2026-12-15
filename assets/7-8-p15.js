@@ -40,6 +40,11 @@
     4: [[[70, 160], [160, 80], [250, 150], [330, 70]], [[90, 80], [200, 130], [320, 80], [270, 190]], [[110, 180], [80, 80], [230, 60], [310, 160]]],
   };
   const LINKS = { 2: [[0, 1]], 3: [[0, 1], [1, 2]], 4: [[0, 1], [1, 2], [2, 3]] };
+  // устойчивость (стресс-проверка 2026-12-16): любое число растений — 1 звезда по центру, 5+ — зигзаг по полю; связи — цепочкой
+  const figOf = (n, kind) => FIG[n] ? FIG[n][kind % FIG[n].length]
+    : n === 1 ? [[200, 120]] : Array.from({ length: n }, (_, j) => [Math.round(50 + 300 * j / (n - 1)), j % 2 ? 175 : 70]);
+  const linksOf = n => LINKS[n] || Array.from({ length: Math.max(0, n - 1) }, (_, j) => [j, j + 1]);
+  const plantsOf = p => (COMP[p.id] || []).filter(k => PL[k]);   // неизвестное растение без описания — не ломает, просто не рисуется
   const KIND = { penka: 0, krem: 1, syv: 2, eye: 0, ruki: 1, nogi: 2 };
   // связи между звёздами — тонкие золотые дуги с точками, как прежний узор у пузырей (fx.js «созвездие у ягод»); изгиб чередуется
   const curve = ([x0, y0], [x1, y1], i) => {
@@ -56,11 +61,11 @@
   const withPlant = k => PRODUCTS.filter(p => (COMP[p.id] || []).includes(k));
   window.P15 = { PL, withPlant };   // для пузырей (7-8-pb.js)
   const B = window.PB_STAR || null;  // пузыри-картинки растений в созвездии (вариант пузырей В) — {ключ: картинка}
-  const lineName = p => { const l = lineOf(p.line); return p.line === 'body' ? '' : ` · ${l.short}`; };
+  const lineName = p => { const l = lineOf(p.line); return p.line === 'body' || !l ? '' : ` · ${l.short}`; };
 
   // ---------- главная ----------
   const home = box => {
-    const slides = ORDER.map(byId).filter(Boolean);
+    const slides = [...ORDER, ...Object.keys(COMP).filter(id => !ORDER.includes(id))].map(byId).filter(p => p && plantsOf(p).length);   // новое средство с составом — само попадёт в показ
     let cur = 0, plant = null, timer = null, stopped = matchMedia('(prefers-reduced-motion: reduce)').matches, visible = false;
     box.innerHTML = `<div class="c15-stage">
         <button class="car-btn c15-arr c15-prev" aria-label="Предыдущее созвездие">←</button>
@@ -71,7 +76,7 @@
       <div class="c15-info" id="c15info" aria-live="polite"></div>`;
     const view = box.querySelector('#c15view'), info = box.querySelector('#c15info');
     const showPlant = k => {
-      plant = k; const [n, t, g] = PL[k], list = withPlant(k), p = slides[cur], l = lineOf(p.line);
+      plant = k; const [n, t, g] = PL[k], list = withPlant(k), p = slides[cur], l = lineOf(p.line) || {};
       view.querySelectorAll('.c15-star').forEach(s => s.classList.toggle('on', s.dataset.k === k));
       info.style.setProperty('--c', l.color);
       info.classList.toggle('c15-has-bub', !!(B && B[k]));
@@ -81,11 +86,11 @@
     };
     const show = (i, dir = 1) => {
       cur = (i + slides.length) % slides.length;
-      const p = slides[cur], l = lineOf(p.line), ks = COMP[p.id], pts = FIG[ks.length][KIND[p.id.split('-')[0]] % FIG[ks.length].length];
+      const p = slides[cur], l = lineOf(p.line) || {}, ks = plantsOf(p), pts = figOf(ks.length, KIND[p.id.split('-')[0]] || 0);
       const html = `<div class="c15-slide" style="--c:${l.color}">
         <a class="c15-prod" href="product.html?id=${p.id}"><img src="${p.img}" alt=""><span><small>Созвездие средства</small><b>${esc(p.name)}</b><i>${p.line === 'body' ? l.short : 'линейка «' + l.short + '»'} · ${p.vol}</i></span></a>
         <svg viewBox="0 0 400 240" role="group" aria-label="Растения в составе: ${ks.map(k => PL[k][0]).join(', ')}">
-          ${LINKS[ks.length].map(([a, b], i) => curve(pts[a], pts[b], i)).join('')}
+          ${linksOf(ks.length).map(([a, b], i) => curve(pts[a], pts[b], i)).join('')}
           ${ks.map((k, j) => { const [x, y] = pts[j]; return `<g class="c15-star" data-k="${k}" tabindex="0" role="button" aria-label="${PL[k][0]}" transform="translate(${x} ${y})" style="--d:${j * 0.12}s">
             <g class="c15-in"><circle class="c15-hit" r="34"/><circle class="c15-glow" r="16"/><path class="c15-shape" d="${STAR}"/>${B && B[k] ? `<image class="c15-bimg" href="${B[k]}" x="-27" y="-27" width="54" height="54"/>` : ''}<text y="${y < 120 ? (B ? -42 : -26) : (B ? 54 : 38)}">${PL[k][0]}</text></g></g>`; }).join('')}
         </svg></div>`;
@@ -95,7 +100,7 @@
       showPlant(B ? ks[0] : (ks.includes(plant) ? plant : ks[0]));
     };
     // с пузырями (PB_STAR): внизу сами перелистываются растения созвездия (2,8 с), после последнего — следующее средство
-    const next = () => { if (!B) return show(cur + 1); const ks = COMP[slides[cur].id], j = ks.indexOf(plant); j < ks.length - 1 ? showPlant(ks[j + 1]) : show(cur + 1); };
+    const next = () => { if (!B) return show(cur + 1); const ks = plantsOf(slides[cur]), j = ks.indexOf(plant); j < ks.length - 1 ? showPlant(ks[j + 1]) : show(cur + 1); };
     let hov = false, resume = null;
     const tick = () => { clearTimeout(timer); if (!stopped && visible && !hov) timer = setTimeout(() => { next(); tick(); }, B ? 2800 : 6500); };
     // ручное нажатие: без пузырей — автосмена стоп насовсем (как одобрено); с пузырями — пауза 8 с, потом листается дальше

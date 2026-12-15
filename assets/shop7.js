@@ -1,6 +1,12 @@
 /* Основной сайт №7: каталог и карточка товара (подключается после app.js, заменяет pages.catalog / pages.product / card).
    Тексты о средствах собраны из составов линеек с лендинга altayna.shop; цены условные (демо). */
 
+// ---------- числа и склонение (общие помощники; п.24 тоже ими пользуется) ----------
+const plural = (n, [one, few, many]) => { const a = Math.abs(n) % 100, b = a % 10; return a > 10 && a < 20 ? many : b === 1 ? one : b >= 2 && b <= 4 ? few : many; };
+const numWord = n => ['Ноль', 'Одна', 'Две', 'Три', 'Четыре', 'Пять', 'Шесть', 'Семь', 'Восемь', 'Девять', 'Десять'][n] || String(n);
+window.plural = plural; window.numWord = numWord;
+const LINES_TXT = () => numWord(LINES.length) + ' ' + plural(LINES.length, ['линейка', 'линейки', 'линеек']);
+
 // ---------- тексты о средствах ----------
 const TYPE_INFO = {
   penka: { step: 1, stepName: 'Очищение', what: 'Пенка для умывания',
@@ -26,9 +32,13 @@ const BODY_INFO = {
 };
 const kindOf = p => p.id.split('-')[0] === 'eye' ? 'eye' : p.id.split('-')[0];
 function infoOf(p) {
-  const l = lineOf(p.line), names = l.ingr.map(i => i[0].toLowerCase()).join(', ');
-  if (p.line === 'body') { const [d, u] = BODY_INFO[p.id]; return { desc: d + ' Масла ши, кокоса и виноградной косточки + экстракты алтайских растений.', use: u, step: null }; }
+  // свои тексты у средства (p.desc / p.use) важнее; неизвестный вид средства — заготовка, а не ошибка
+  const l = lineOf(p.line) || { ingr: [] }, names = l.ingr.map(i => i[0].toLowerCase()).join(', ');
+  const DRAFT = { desc: '✎ Описание средства готовит бренд.', use: '✎ Способ применения готовит бренд.', step: null };
+  if (p.desc || p.use) return { ...DRAFT, desc: p.desc || DRAFT.desc, use: p.use || DRAFT.use, step: p.step || null, stepName: p.stepName };
+  if (BODY_INFO[p.id]) { const [d, u] = BODY_INFO[p.id]; return { desc: d + ' Масла ши, кокоса и виноградной косточки + экстракты алтайских растений.', use: u, step: null }; }
   const t = TYPE_INFO[kindOf(p)];
+  if (!t) return DRAFT;
   return { desc: t.desc(names), use: t.use, step: t.step, stepName: t.stepName };
 }
 
@@ -60,7 +70,7 @@ pages.catalog = function () {
   const SORTS = { pop: 'Сначала хиты', cheap: 'Сначала дешевле', exp: 'Сначала дороже' };
   f1.className = 'line-tiles';
   const drawTiles = () => {
-    f1.innerHTML = [{ id: 'all', short: 'Все средства', name: 'Четыре линейки', color: '#1C2650' }, ...LINES].map(l => `
+    f1.innerHTML = [{ id: 'all', short: 'Все средства', name: LINES_TXT(), color: '#1C2650' }, ...LINES].map(l => `
       <button class="lt ${l.id === line ? 'on' : ''}" data-l="${l.id}" style="--c:${l.color}">
         ${l.photo ? `<img src="${l.photo}" alt="" loading="lazy">` : '<span class="lt-all">✦</span>'}
         <span class="lt-t"><b>${l.short}${l.id === 'all' ? '' : `<em class="lt-n">${PRODUCTS.filter(p => p.line === l.id).length}</em>`}</b><small>${l.id === 'all' ? PRODUCTS.length + ' средств' : esc(l.name)}</small></span>
@@ -82,7 +92,7 @@ pages.catalog = function () {
       <div class="cat-tools"><span class="cnt">${r.length} ${r.length % 10 === 1 && r.length !== 11 ? 'средство' : (r.length % 10 >= 2 && r.length % 10 <= 4 && (r.length < 12 || r.length > 14)) ? 'средства' : 'средств'}</span>
       <label class="sort"><span>Порядок</span><select id="sortSel">${Object.entries(SORTS).map(([k, t]) => `<option value="${k}" ${k === sort ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>`;
     $('#sortSel').onchange = e => { sort = e.target.value; draw(); };
-    $('#lineAbout').innerHTML = line === 'all' ? 'Четыре линейки ухода с экстрактами алтайских ягод, трав и хвойных. Выберите линейку под свою кожу — или смотрите всё сразу.' : esc(lineOf(line).about);
+    $('#lineAbout').innerHTML = line === 'all' ? LINES_TXT() + ' ухода с экстрактами алтайских ягод, трав и хвойных. Выберите линейку под свою кожу — или смотрите всё сразу.' : esc(lineOf(line).about);
     // «все линейки» без фильтров — по линейкам, каждая листается вбок
     if (line === 'all' && type === 'all' && sort === 'pop' && !window.p15ok) {
       g.className = 'shelves';
