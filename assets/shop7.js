@@ -67,7 +67,7 @@ pages.catalog = function () {
       </button>`).join('');
   };
   const list = () => {
-    const r = PRODUCTS.filter(p => (line === 'all' || p.line === line) && (type === 'all' || p.type === type));
+    const r = PRODUCTS.filter(p => (line === 'all' || p.line === line) && (type === 'all' || p.type === type) && (!window.p15ok || window.p15ok(p)));
     if (sort === 'cheap') r.sort((a, b) => a.price - b.price);
     if (sort === 'exp') r.sort((a, b) => b.price - a.price);
     if (sort === 'pop') r.sort((a, b) => (b.hit ? 1 : 0) - (a.hit ? 1 : 0));
@@ -84,7 +84,7 @@ pages.catalog = function () {
     $('#sortSel').onchange = e => { sort = e.target.value; draw(); };
     $('#lineAbout').innerHTML = line === 'all' ? 'Четыре линейки ухода с экстрактами алтайских ягод, трав и хвойных. Выберите линейку под свою кожу — или смотрите всё сразу.' : esc(lineOf(line).about);
     // «все линейки» без фильтров — по линейкам, каждая листается вбок
-    if (line === 'all' && type === 'all' && sort === 'pop') {
+    if (line === 'all' && type === 'all' && sort === 'pop' && !window.p15ok) {
       g.className = 'shelves';
       g.innerHTML = LINES.map(l => `<section class="shelf" style="--c:${l.color};--tint:${l.tint}">
         <div class="shelf-h"><div><span class="dot"></span><h2>${l.short}</h2><p class="p14"><span class="sh-sub">${esc(l.name)}</span><span class="sh-ingr"> · ${l.ingr.map(i => i[0]).join(', ')}</span></p></div>
