@@ -248,7 +248,7 @@ const pages = {
       $('#useB')?.addEventListener('change', draw);
       $('#co').onsubmit = e => {
         e.preventDefault();
-        const o = { no: 'АЛ-' + String(Date.now()).slice(-6), date: new Date().toLocaleDateString('ru-RU'), total, used: useB, earned: u ? earn : 0, status: 'Принят' };
+        const o = { no: 'АЛ-' + String(Date.now()).slice(-6), date: new Date().toLocaleDateString('ru-RU'), items: items.map(a => a.id), total, used: useB, earned: u ? earn : 0, status: 'Принят' };
         if (u) { u.bonus = u.bonus - useB + earn; u.spent += sum - useB; u.orders.unshift(o); u.phone = $('#ph').value; store.set('user', u); }
         cart.save([]);
         box.innerHTML = `<div class="panel empty" style="grid-column:1/-1"><div style="font-size:3rem">🏔️</div><h2>Заказ ${o.no} оформлен</h2><p>Сумма ${rub(total)}.${u ? ` Начислено ${bonW(earn)}.` : ''} Это демо — на настоящем сайте здесь будет оплата и письмо с подтверждением.</p><a class="btn" href="${u ? 'account.html' : 'catalog.html'}">${u ? 'Мои заказы' : 'В магазин'}</a></div>`;
