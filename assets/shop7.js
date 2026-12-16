@@ -73,7 +73,7 @@ pages.catalog = function () {
     f1.innerHTML = [{ id: 'all', short: 'Все средства', name: LINES_TXT(), color: '#1C2650' }, ...LINES].map(l => `
       <button class="lt ${l.id === line ? 'on' : ''}" data-l="${l.id}" style="--c:${l.color}">
         ${l.photo ? `<img src="${l.photo}" alt="" loading="lazy">` : '<span class="lt-all">✦</span>'}
-        <span class="lt-t"><b>${l.short}${l.id === 'all' ? '' : `<em class="lt-n">${PRODUCTS.filter(p => p.line === l.id).length}</em>`}</b><small>${l.id === 'all' ? PRODUCTS.length + ' средств' : esc(l.name)}</small></span>
+        <span class="lt-t"><b>${l.short}${l.id === 'all' ? '' : `<em class="lt-n">${PRODUCTS.filter(p => p.line === l.id).length}</em>`}</b><small>${l.id === 'all' ? PRODUCTS.length + ' ' + numPl(PRODUCTS.length, ['средство', 'средства', 'средств']) : esc(l.name)}</small></span>
       </button>`).join('');
   };
   const list = () => {
@@ -89,7 +89,7 @@ pages.catalog = function () {
     if (!types.some(([k]) => k === type)) type = 'all';
     const r = list();
     f2.innerHTML = `<div class="chips-row">${types.map(([k, t]) => `<button class="chip ${k === type ? 'on' : ''}" data-t="${k}" title="${k === 'all' ? 'Все средства' : (window.P18_FULL || {})[k] || t}">${t}${k === 'all' ? '' : `<span class="p18-n">${PRODUCTS.filter(p => p.type === k && (line === 'all' || p.line === line)).length}</span>`}</button>`).join('')}</div>
-      <div class="cat-tools"><span class="cnt">${r.length} ${r.length % 10 === 1 && r.length !== 11 ? 'средство' : (r.length % 10 >= 2 && r.length % 10 <= 4 && (r.length < 12 || r.length > 14)) ? 'средства' : 'средств'}</span>
+      <div class="cat-tools"><span class="cnt">${r.length} ${numPl(r.length, ['средство', 'средства', 'средств'])}</span>
       <label class="sort"><span>Порядок</span><select id="sortSel">${Object.entries(SORTS).map(([k, t]) => `<option value="${k}" ${k === sort ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>`;
     $('#sortSel').onchange = e => { sort = e.target.value; draw(); };
     $('#lineAbout').innerHTML = line === 'all' ? LINES_TXT() + ' ухода с экстрактами алтайских ягод, трав и хвойных. Выберите линейку под свою кожу — или смотрите всё сразу.' : esc(lineOf(line).about);
@@ -137,7 +137,7 @@ pages.product = function () {
       <div class="p-meta"><span>${p.vol}</span>${inf.step ? `<span>Шаг ${inf.step} · ${inf.stepName}</span>` : ''}<span>Сделано на Алтае</span></div>
       <p class="p-lead">${inf.desc}</p>
       <div class="p-buy" id="pBuy">
-        <div><p class="price p-price">${rub(p.price)}</p><p class="p-bonus">+ ${Math.floor(p.price * pct / 100)} бонусов ${u ? 'на ваш счёт' : 'после регистрации'}</p></div>
+        <div><p class="price p-price">${rub(p.price)}</p><p class="p-bonus">+ ${bonW(Math.floor(p.price * pct / 100))} ${u ? 'на ваш счёт' : 'после регистрации'}</p></div>
         <div class="p-act"><div class="qty"><button id="mi" aria-label="Меньше">−</button><span id="q">1</span><button id="pl" aria-label="Больше">+</button></div>
         <button class="btn" id="buy">В корзину</button></div>
       </div>
@@ -161,7 +161,7 @@ pages.product = function () {
       <ol class="r-steps">${ritual.map(([x, i]) => `<li class="${x.id === p.id ? 'cur' : ''}"><a href="product.html?id=${x.id}"><img src="${x.img}" alt="" loading="lazy"></a>
         <div><small>Шаг ${i.step} · ${i.stepName}</small><a href="product.html?id=${x.id}">${esc(x.name)}</a><span>${rub(x.price)}</span></div></li>`).join('')}</ol>
     </section>`);
-    $('#ritualAdd').onclick = () => { ritual.forEach(([x]) => cart.add(x.id, 1)); toast(`Ритуал «${l.short}» в корзине: ${ritual.length} средства`); };
+    $('#ritualAdd').onclick = () => { ritual.forEach(([x]) => cart.add(x.id, 1)); toast(`Ритуал «${l.short}» в корзине: ${ritual.length} ${numPl(ritual.length, ['средство', 'средства', 'средств'])}`); };
   }
   // липкая кнопка на телефоне
   document.body.insertAdjacentHTML('beforeend', `<div class="sticky-buy" id="stickyBuy"><div><b>${esc(fullName(p, false))}</b><span>${rub(p.price)} · ${p.vol}</span></div><button class="btn" id="buy2">В корзину</button></div>`);

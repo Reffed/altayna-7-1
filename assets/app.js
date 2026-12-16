@@ -1,4 +1,7 @@
 /* Алтайна — демо-концепт №2. Корзина, кабинет и бонусы — в браузере (localStorage), без сервера и оплаты. */
+// п.24: склонение после числа — numPl(5, ['бонус', 'бонуса', 'бонусов']) → 'бонусов'; bonW(54) → '54 бонуса'
+window.numPl = (n, [one, few, many]) => { const a = Math.abs(n) % 100, b = a % 10; return a > 10 && a < 20 ? many : b === 1 ? one : b >= 2 && b <= 4 ? few : many; };
+window.bonW = n => n + ' ' + numPl(n, ['бонус', 'бонуса', 'бонусов']);
 const store = {
   get(k, d) { try { const v = localStorage.getItem('alt2_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('alt2_' + k, JSON.stringify(v)); } catch (e) {} },
@@ -177,7 +180,7 @@ const pages = {
         <p style="font-size:1.1rem">${l.about} Объём ${p.vol}.</p>
         <div class="ingr">${l.ingr.map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join('')}</div>
         <p class="price" style="font-size:2rem;margin:0">${rub(p.price)}</p>
-        <p style="font-size:.9rem">+ ${Math.floor(p.price * pct / 100)} бонусов ${u ? 'на ваш счёт' : 'после регистрации'}</p>
+        <p style="font-size:.9rem">+ ${bonW(Math.floor(p.price * pct / 100))} ${u ? 'на ваш счёт' : 'после регистрации'}</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
           <div class="qty"><button id="mi">−</button><span id="q">1</span><button id="pl">+</button></div>
           <button class="btn" id="buy">Добавить в корзину</button>
@@ -208,10 +211,10 @@ const pages = {
       <form class="panel" id="co"><h3>Оформление</h3>
         <div class="sum"><span>Товары</span><span>${rub(sum)}</span></div>
         <div class="sum"><span>Доставка</span><span>${ship ? rub(ship) : 'бесплатно'}</span></div>
-        ${u ? `<label class="check"><input type="checkbox" id="useB" ${useB ? 'checked' : ''} ${maxB ? '' : 'disabled'}> Списать ${maxB} бонусов (у вас ${u.bonus})</label>` : ''}
+        ${u ? `<label class="check"><input type="checkbox" id="useB" ${useB ? 'checked' : ''} ${maxB ? '' : 'disabled'}> Списать ${bonW(maxB)} (у вас ${u.bonus})</label>` : ''}
         ${useB ? `<div class="sum"><span>Бонусы</span><span>−${rub(useB)}</span></div>` : ''}
         <div class="sum total"><span>Итого</span><span>${rub(total)}</span></div>
-        <div class="note">${u ? `Начислим <b>${earn}</b> бонусов (уровень «${levelOf(u.spent).name}», ${pct}%)` : `<a href="account.html">Войдите</a> — получите ${WELCOME} бонусов и кешбэк от 5%`}${sum < FREE_SHIP ? `<br>До бесплатной доставки: ${rub(FREE_SHIP - sum)}` : ''}</div>
+        <div class="note">${u ? `Начислим <b>${earn}</b> ${numPl(earn, ['бонус', 'бонуса', 'бонусов'])} (уровень «${levelOf(u.spent).name}», ${pct}%)` : `<a href="account.html">Войдите</a> — получите ${bonW(WELCOME)} и кешбэк от 5%`}${sum < FREE_SHIP ? `<br>До бесплатной доставки: ${rub(FREE_SHIP - sum)}` : ''}</div>
         <label for="n">Имя</label><input id="n" required value="${esc(u?.name || '')}">
         <label for="ph">Телефон</label><input id="ph" type="tel" required placeholder="+7" value="${esc(u?.phone || '')}">
         <label for="dl">Доставка</label><select id="dl"><option>Пункт выдачи СДЭК</option><option>Пункт выдачи Яндекс Доставки</option><option>Почта России</option><option>Курьер</option></select>
@@ -224,7 +227,7 @@ const pages = {
         const o = { no: 'АЛ-' + String(Date.now()).slice(-6), date: new Date().toLocaleDateString('ru-RU'), total, used: useB, earned: u ? earn : 0, status: 'Принят' };
         if (u) { u.bonus = u.bonus - useB + earn; u.spent += sum - useB; u.orders.unshift(o); u.phone = $('#ph').value; store.set('user', u); }
         cart.save([]);
-        box.innerHTML = `<div class="panel empty" style="grid-column:1/-1"><div style="font-size:3rem">🏔️</div><h2>Заказ ${o.no} оформлен</h2><p>Сумма ${rub(total)}.${u ? ` Начислено ${earn} бонусов.` : ''} Это демо — на настоящем сайте здесь будет оплата и письмо с подтверждением.</p><a class="btn" href="${u ? 'account.html' : 'catalog.html'}">${u ? 'Мои заказы' : 'В магазин'}</a></div>`;
+        box.innerHTML = `<div class="panel empty" style="grid-column:1/-1"><div style="font-size:3rem">🏔️</div><h2>Заказ ${o.no} оформлен</h2><p>Сумма ${rub(total)}.${u ? ` Начислено ${bonW(earn)}.` : ''} Это демо — на настоящем сайте здесь будет оплата и письмо с подтверждением.</p><a class="btn" href="${u ? 'account.html' : 'catalog.html'}">${u ? 'Мои заказы' : 'В магазин'}</a></div>`;
       };
     };
     box.onclick = e => {
@@ -239,26 +242,26 @@ const pages = {
     const box = $('#acc'), u = user();
     if (!u) {
       box.innerHTML = `<div class="two-col" style="padding-bottom:0"><form class="panel" id="reg"><h2>Вход и регистрация</h2>
-        <p>Получите ${WELCOME} бонусов за регистрацию и кешбэк до 15% с каждой покупки.</p>
+        <p>Получите ${bonW(WELCOME)} за регистрацию и кешбэк до 15% с каждой покупки.</p>
         <label for="rn">Имя</label><input id="rn" required placeholder="Анна">
         <label for="re">Email или телефон</label><input id="re" required placeholder="anna@mail.ru">
         <button class="btn" style="margin-top:18px">Войти</button>
         <p style="font-size:.8rem;margin-top:10px">Демо: данные хранятся только в вашем браузере. На настоящем сайте — вход по коду из SMS.</p></form>
-        <div class="bonus-card"><div class="eyebrow" style="color:#FFE2A6">Бонусная программа</div><div class="big">${WELCOME}</div><p>бонусов сразу после регистрации</p><p style="opacity:.85;font-size:.92rem">1 бонус = 1 ₽. Бонусами можно оплатить до 25% заказа.</p></div></div>`;
+        <div class="bonus-card"><div class="eyebrow" style="color:#FFE2A6">Бонусная программа</div><div class="big">${WELCOME}</div><p>${numPl(WELCOME, ['бонус', 'бонуса', 'бонусов'])} сразу после регистрации</p><p style="opacity:.85;font-size:.92rem">1 бонус = 1 ₽. Бонусами можно оплатить до 25% заказа.</p></div></div>`;
       $('#reg').onsubmit = e => { e.preventDefault(); store.set('user', { name: $('#rn').value.trim(), login: $('#re').value.trim(), phone: '', bonus: WELCOME, spent: 0, orders: [], since: new Date().toLocaleDateString('ru-RU') }); location.reload(); };
       return;
     }
     const lv = levelOf(u.spent), nx = nextLevel(u.spent), prog = nx ? Math.round((u.spent - lv.from) / (nx.from - lv.from) * 100) : 100;
     box.innerHTML = `<div class="two-col" style="padding-bottom:0"><div class="panel">
         <div class="filters" id="tabs"><button class="chip on" data-t="orders">Мои заказы</button><button class="chip" data-t="profile">Профиль</button><button class="chip" data-t="rules">Как работают бонусы</button></div><div id="tab"></div></div>
-      <div class="bonus-card"><div class="eyebrow" style="color:#FFE2A6">Уровень «${lv.name}» · кешбэк ${lv.pct}%</div><div class="big">${u.bonus}</div><p>бонусов на счёте</p>
+      <div class="bonus-card"><div class="eyebrow" style="color:#FFE2A6">Уровень «${lv.name}» · кешбэк ${lv.pct}%</div><div class="big">${u.bonus}</div><p>${numPl(u.bonus, ['бонус', 'бонуса', 'бонусов'])} на счёте</p>
         <div class="progress"><i style="width:${prog}%"></i></div>
         <p style="font-size:.88rem;opacity:.9">${nx ? `До уровня «${nx.name}» (${nx.pct}%) — покупки ещё на ${rub(nx.from - u.spent)}` : 'У вас максимальный уровень'}</p>
         <a class="btn ghost small" href="catalog.html">Потратить бонусы</a></div></div>`;
     const T = {
       orders: () => u.orders.length ? `<table><tr><th>Заказ</th><th>Дата</th><th>Сумма</th><th>Бонусы</th><th>Статус</th></tr>${u.orders.map(o => `<tr><td>${o.no}</td><td>${o.date}</td><td>${rub(o.total)}</td><td>${o.used ? '−' + o.used + ' / ' : ''}+${o.earned}</td><td>${o.status}</td></tr>`).join('')}</table>` : `<p>Заказов пока нет.</p><a class="btn small" href="catalog.html">В каталог</a>`,
       profile: () => `<p><b>${esc(u.name)}</b><br>${esc(u.login)}<br>С нами с ${u.since}</p><button class="btn ghost small" id="out" style="border:1px solid var(--line)">Выйти</button>`,
-      rules: () => `<p>• ${WELCOME} бонусов за регистрацию.<br>• Кешбэк: ${LEVELS.map(l => `«${l.name}» — ${l.pct}%${l.from ? ` от ${rub(l.from)} покупок` : ''}`).join(', ')}.<br>• 1 бонус = 1 ₽, до 25% заказа.<br>• Приведи друга — по ${WELCOME} бонусов вам обоим.<br>• Бесплатная доставка от ${rub(FREE_SHIP)}.</p>`,
+      rules: () => `<p>• ${bonW(WELCOME)} за регистрацию.<br>• Кешбэк: ${LEVELS.map(l => `«${l.name}» — ${l.pct}%${l.from ? ` от ${rub(l.from)} покупок` : ''}`).join(', ')}.<br>• 1 бонус = 1 ₽, до 25% заказа.<br>• Приведи друга — по ${bonW(WELCOME)} вам обоим.<br>• Бесплатная доставка от ${rub(FREE_SHIP)}.</p>`,
     };
     const show = t => { $('#tab').innerHTML = T[t](); $('#tabs').querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b.dataset.t === t)); const o = $('#out'); if (o) o.onclick = () => { store.set('user', null); location.reload(); }; };
     $('#tabs').onclick = e => e.target.dataset.t && show(e.target.dataset.t);
