@@ -318,7 +318,7 @@ const pages = {
       <div class="panel" style="display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center;--c:${l.color}">
         <a href="product.html?id=${pr.id}"><img src="${pr.img}" alt="" style="border-radius:16px;aspect-ratio:481/600;object-fit:cover"></a>
         <div><div class="eyebrow" style="margin-bottom:4px">Алтай в баночке</div><a href="product.html?id=${pr.id}" style="font-weight:600;text-decoration:none;color:var(--blue-deep)">${esc(pr.name)} · ${l.short}</a>
-        <div style="margin-top:8px;display:flex;gap:12px;align-items:center"><span class="price">${rub(pr.price)}</span><button class="btn small" onclick="addToCart('${pr.id}')">В корзину</button></div></div></div>`;
+        <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center"><span class="price">${rub(pr.price)}</span><button class="btn small" onclick="addToCart('${pr.id}')">В корзину</button></div></div></div>`;
     $('#more').innerHTML = POSTS.filter(x => x.id !== p.id).map(postCard).join('');
     carouselBtns('#more', '#moreBtns');
   },
