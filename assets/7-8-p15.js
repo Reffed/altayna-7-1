@@ -1,7 +1,7 @@
 (window.ALT_MODES = window.ALT_MODES || {})['7-8-p15'] = 'a';
-/* п.15 «Сайт.docx» — «Созвездие алтайских растений» (версия на одобрение, 2026-12-14).
+/* п.15 «Сайт.docx» — «Созвездия алтайских экстрактов» (так с 2026-12-16; было «Созвездие алтайских растений»).
    Слайды по СРЕДСТВАМ: у каждого средства своё созвездие из растений его состава (только экстракты растений —
-   без прополиса, масел и прочего; составы — со страниц средств в магазине бренда glavparfumer.ru).
+   + прополис (добавлен 2026-12-16 по просьбе Кирилла); без масел и прочего; составы — со страниц средств в магазине бренда glavparfumer.ru).
    Автосмена каждые 6,5 с + стрелки; клик по звезде — свойства растения + «Посмотреть средства с …» →
    каталог с подборкой всех средств, где это растение есть (catalog.html?ingr=…). */
 (() => {
@@ -20,15 +20,17 @@
     pihta: ['Пихта', 'Укрепляет капилляры, улучшает тонус и структуру кожи.', 'пихтой'],
     chernika: ['Черника', 'Экстракт ягод черники богат антоцианами — сильными антиоксидантами, которые защищают тонкую кожу вокруг глаз.', 'черникой'],
     klyukva: ['Клюква', 'Экстракт ягод клюквы с витамином C освежает и тонизирует кожу.', 'клюквой'],
+    // прополис (2026-12-16) — мой черновик текста, показать бренду; картинка — «Медовый шар с фацелией» (7-8-pb.js)
+    propolis: ['Прополис', 'Природный антисептик: успокаивает раздражения и помогает коже быстрее восстанавливаться.', 'прополисом'],
   };
   // растения в составе каждого средства (порядок — как в составе)
   const COMP = {
-    'penka-norm': ['brusnika', 'grechiha', 'kedr'], 'krem-norm': ['brusnika', 'grechiha', 'kedr'], 'syv-norm': ['brusnika', 'grechiha', 'kedr'],
+    'penka-norm': ['brusnika', 'grechiha', 'kedr', 'propolis'], 'krem-norm': ['brusnika', 'grechiha', 'kedr', 'propolis'], 'syv-norm': ['brusnika', 'grechiha', 'propolis', 'kedr'],
     'penka-dry': ['zemlyanika', 'oblepiha', 'kalina', 'romashka'], 'krem-dry': ['zemlyanika', 'oblepiha', 'kalina', 'romashka'], 'syv-dry': ['zemlyanika', 'oblepiha', 'kalina', 'romashka'],
     'penka-lift': ['zhimolost', 'pihta', 'donnik', 'shipovnik'], 'krem-lift': ['zhimolost', 'pihta', 'donnik', 'shipovnik'], 'syv-lift': ['zhimolost', 'pihta', 'donnik', 'shipovnik'],
     'eye-lift': ['chernika', 'klyukva'],
-    'ruki-light': ['grechiha', 'kedr'], 'ruki-uvl': ['donnik', 'shipovnik', 'pihta'], 'ruki-pit': ['oblepiha', 'kalina', 'romashka'],
-    'nogi-uvl': ['grechiha', 'kedr'], 'nogi-vos': ['oblepiha', 'kalina', 'romashka'], 'nogi-pit': ['donnik', 'shipovnik', 'pihta'],
+    'ruki-light': ['grechiha', 'kedr', 'propolis'], 'ruki-uvl': ['donnik', 'shipovnik', 'pihta'], 'ruki-pit': ['oblepiha', 'kalina', 'romashka'],
+    'nogi-uvl': ['grechiha', 'kedr', 'propolis'], 'nogi-vos': ['oblepiha', 'kalina', 'romashka'], 'nogi-pit': ['donnik', 'shipovnik', 'pihta'],
   };
   // порядок слайдов: чередуем лицо / руки / ноги и линейки
   const ORDER = ['syv-lift', 'ruki-pit', 'krem-norm', 'nogi-pit', 'penka-dry', 'eye-lift', 'ruki-light', 'syv-dry', 'nogi-vos',

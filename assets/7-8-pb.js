@@ -13,7 +13,7 @@
     ['brusnika', 'Брусника'], ['romashka', 'Ромашка', , 'img/bubble3.webp'], ['zhimolost', 'Жимолость', , 'img/bubble1.webp'],
     ['donnik', 'Донник'], ['kalina', 'Калина'], ['pihta', 'Пихта'], ['klyukva', 'Клюква'],
     ['yablonya', 'Яблоневый цвет', null], ['shipovnik', 'Шиповник'], ['grechiha', 'Гречиха'],
-    ['zizifora', 'Зизифора', null], ['cheryomuha', 'Черёмуха', null], ['propolis', 'Прополис', null], ['facelia', 'Мёд и фацелия', null],
+    ['zizifora', 'Зизифора', null], ['cheryomuha', 'Черёмуха', null], ['propolis', 'Прополис', null, 'img/pb-facelia.webp' /* 2026-12-16 Кирилл: фото прополиса — «Медовый шар с фацелией» */], ['facelia', 'Мёд и фацелия', null],
   ].map(([k, n, t, img]) => ({ k, n, t, img: img || `img/pb-${k}.webp` }));
 
   if (mode === 'star') {  // В: картинки отдаём созвездию, ряд пузырей убираем
