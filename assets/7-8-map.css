@@ -13,4 +13,5 @@
 .m30-lb { font: 700 24px var(--body); fill: #1F3B3A; paint-order: stroke; stroke: #F6F1DF; stroke-width: 6px; stroke-linejoin: round; }
 @keyframes m30p { 50% { transform: scale(1.35); opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .m30-ring { animation: none; } }
-@media (max-width: 700px) { .m30-lb { font-size: 36px; stroke-width: 8px; } .m30-ring { stroke-width: 3.5; } }
+/* на телефонной карте точки бренда крупнее (r 10 вместо 7) — кольцо и своя точка тоже */
+@media (max-width: 700px) { .m30-lb { font-size: 36px; stroke-width: 8px; } .m30-ring { r: 19px; stroke-width: 3.5; } .m30-dot { r: 10px; } }

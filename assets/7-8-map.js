@@ -7,7 +7,8 @@
   if (document.body.dataset.page !== 'home') return;
   const XY = {
     firsovo: [282, 78, 'Фирсово'],      // производство — на карте бренда его нет, подписываем сами
-    srostki: [481, 302], chemal: [518, 509], teletskoe: [730, 477], chuya: [600, 706], belukha: [593, 825],
+    // точные центры точек из SVG бренда (circle cx/cy; Белуха — центр треугольника; Чуйский тракт — точка Акташ на тракте, есть на обеих картах)
+    srostki: [481.3, 304.3], chemal: [518.8, 509], teletskoe: [728.8, 476.9], chuya: [718.8, 726.9], belukha: [592.4, 826],
   };
   addEventListener('DOMContentLoaded', () => {
     const box = document.getElementById('map'); if (!box || typeof PLACES === 'undefined') return;
