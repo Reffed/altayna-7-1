@@ -7,7 +7,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('alt2_' + k, JSON.stringify(v)); } catch (e) {} },
 };
 const $ = s => document.querySelector(s);
-const rub = n => n.toLocaleString('ru-RU') + ' ₽';
+const rub = n => n.toLocaleString('ru-RU') + '\u00a0₽';
 const byId = id => PRODUCTS.find(p => p.id === id);
 const lineOf = id => LINES.find(l => l.id === id);
 const qs = new URLSearchParams(location.search);
@@ -17,6 +17,28 @@ const user = () => store.get('user', null);
 // бонусы
 const LEVELS = [{ name: 'Росток', from: 0, pct: 5 }, { name: 'Кедр', from: 15000, pct: 10 }, { name: 'Белуха', from: 40000, pct: 15 }];
 const WELCOME = 300, MAX_SHARE = 0.25, FREE_SHIP = 2500, SHIP = 300;
+// п.26: ступени автоскидки — от скольких штук в корзине и какой процент. Пример ступеней: [{ q: 3, pct: 5 }, { q: 5, pct: 10 }]
+const P26_STEPS = [{ q: 3, pct: 5 }];
+const p26Pct = n => P26_STEPS.reduce((r, s) => n >= s.q ? Math.max(r, s.pct) : r, 0);
+const p26Line = (x, d) => d ? Math.round(x * (100 - d) / 100) : x;   // цена строки со скидкой
+const p26Price = (x, d) => d ? `<div class="price p26-pr" style="margin-top:6px"><s>${rub(x)}</s> <span>${rub(p26Line(x, d))}</span></div>` : `<div class="price p26-pr" style="margin-top:6px"><span>${rub(x)}</span></div>`;
+const p26Trail = n => {   // горная тропа: отметки 1…последняя ступень, точка поднимается с каждым средством
+  if (!P26_STEPS.length) return '';
+  const top = Math.max(...P26_STEPS.map(s => s.q)), d = p26Pct(n), next = P26_STEPS.filter(s => s.q > n).sort((a, b) => a.q - b.q)[0];
+  const pt = i => [Math.round(16 + 268 * (i - 1) / Math.max(1, top - 1)), Math.round(66 - 50 * (i - 1) / Math.max(1, top - 1))];
+  const pts = Array.from({ length: top }, (_, i) => pt(i + 1)), cur = Math.min(n, top);
+  const seg = a => a.map(([x, y], i) => i ? `Q${Math.round((a[i - 1][0] + x) / 2 + (i % 2 ? 10 : -10))} ${Math.round((a[i - 1][1] + y) / 2 + (i % 2 ? 14 : -10))} ${x} ${y}` : `M${x} ${y}`).join(' ');
+  const path = seg(pts), done = seg(pts.slice(0, cur));
+  const [fx, fy] = pts[top - 1];
+  const step = q => P26_STEPS.find(s => s.q === q);
+  const marks = pts.map(([x, y], i) => `<circle class="p26-st${i < cur ? ' on' : ''}" cx="${x}" cy="${y}" r="${step(i + 1) ? 6 : 4}"/>` +
+    (step(i + 1) ? `<text class="p26-lb" x="${i === top - 1 ? x - 14 : x}" y="${y + 20}" text-anchor="${i === top - 1 ? 'end' : 'middle'}">−${step(i + 1).pct}%</text>` : ''));
+  const msg = next ? `Добавьте ещё ${next.q - n} ${numPl(next.q - n, ['средство', 'средства', 'средств'])} — ${d ? 'скидка вырастет до' : 'скидка'} ${next.pct}% на весь заказ`
+    : `Вершина! Скидка ${d}% на весь заказ`;
+  return `<div class="p26${d ? ' got' : ''}"><div class="p26-h"><b>Тропа к скидке</b><span>${msg}</span></div>
+    <svg class="p26-svg" viewBox="0 -14 300 96" role="img" aria-label="${n} из ${top}: ${msg}"><path class="p26-mnt" d="M0 82 L48 56 L80 66 L150 30 L186 46 L${fx} ${fy - 2} L300 40 L300 82 Z"/><path class="p26-way" d="${path}"/>${cur > 1 ? `<path class="p26-done" d="${done}"/>` : ''}${marks}
+    <path class="p26-flag" d="M${fx} ${fy - 6} V${fy - 26} l14 5 l-14 5"/>${cur ? `<circle class="p26-me" cx="${pts[cur - 1][0]}" cy="${pts[cur - 1][1]}" r="9"/>` : ''}</svg></div>`;
+};
 const levelOf = s => [...LEVELS].reverse().find(l => s >= l.from);
 const nextLevel = s => LEVELS.find(l => l.from > s);
 
@@ -198,18 +220,20 @@ const pages = {
     const draw = () => {
       const items = cart.items(), u = user();
       if (!items.length) { box.innerHTML = `<div class="panel empty" style="grid-column:1/-1"><h2>Корзина пуста</h2><p>Загляните в каталог — там сила природы Алтая.</p><a class="btn" href="catalog.html">В каталог</a></div>`; return; }
-      const sum = cart.sum(), ship = sum >= FREE_SHIP ? 0 : SHIP;
+      const sum0 = cart.sum(), n = items.reduce((r, a) => r + a.q, 0), d = p26Pct(n);
+      const sum = items.reduce((r, a) => r + p26Line(byId(a.id).price * a.q, d), 0), disc = sum0 - sum;   // п.26: дальше всё — от суммы со скидкой
+      const ship = sum >= FREE_SHIP ? 0 : SHIP;
       const maxB = u ? Math.min(u.bonus, Math.floor(sum * MAX_SHARE)) : 0;
       const useB = u && $('#useB')?.checked ? maxB : 0;
       const total = sum - useB + ship, pct = levelOf(u?.spent || 0).pct, earn = Math.floor((sum - useB) * pct / 100);
-      box.innerHTML = `<div class="panel">${items.map(a => { const p = byId(a.id), l = lineOf(p.line); return `
+      box.innerHTML = `<div class="panel">${p26Trail(n)}${items.map(a => { const p = byId(a.id), l = lineOf(p.line); return `
         <div class="li"><a href="product.html?id=${p.id}"><img src="${p.img}" alt=""></a>
           <div><a href="product.html?id=${p.id}" style="text-decoration:none;font-weight:600;color:var(--blue-deep)">${esc(fullName(p))}</a>
           <div style="font-size:.85rem;color:${l.color};font-weight:600">${p.line === 'body' ? l.short : l.name}</div><button class="link-btn" data-del="${p.id}">Удалить</button></div>
-          <div style="text-align:right"><div class="qty"><button data-m="${p.id}">−</button><span>${a.q}</span><button data-p="${p.id}">+</button></div><div class="price" style="margin-top:6px">${rub(p.price * a.q)}</div></div>
+          <div style="text-align:right"><div class="qty"><button data-m="${p.id}">−</button><span>${a.q}</span><button data-p="${p.id}">+</button></div>${p26Price(p.price * a.q, d)}</div>
         </div>`; }).join('')}</div>
       <form class="panel" id="co"><h3>Оформление</h3>
-        <div class="sum"><span>Товары</span><span>${rub(sum)}</span></div>
+        <div class="sum"><span>Товары</span><span>${disc ? `<s class="p26-old">${rub(sum0)}</s> ` : ''}${rub(sum)}</span></div>${disc ? `<div class="sum p26-sum"><span>Скидка ${d}% за ${n} ${numPl(n, ['средство', 'средства', 'средств'])}</span><span>−${rub(disc)}</span></div>` : ''}
         <div class="sum"><span>Доставка</span><span>${ship ? rub(ship) : 'бесплатно'}</span></div>
         ${u ? `<label class="check"><input type="checkbox" id="useB" ${useB ? 'checked' : ''} ${maxB ? '' : 'disabled'}> Списать ${bonW(maxB)} (у вас ${u.bonus})</label>` : ''}
         ${useB ? `<div class="sum"><span>Бонусы</span><span>−${rub(useB)}</span></div>` : ''}
