@@ -61,7 +61,7 @@
   const STAR = 'M0,-11 L3,-3 L11,0 L3,3 L0,11 L-3,3 L-11,0 L-3,-3 Z';
   const word = n => n % 10 === 1 && n % 100 !== 11 ? 'средство' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'средства' : 'средств');
   const withPlant = k => PRODUCTS.filter(p => (COMP[p.id] || []).includes(k));
-  window.P15 = { PL, withPlant };   // для пузырей (7-8-pb.js)
+  window.P15 = { PL, withPlant, COMP, plantsOf };   // для пузырей (7-8-pb.js) и таблицы «Сравните» (п.27)
   const B = window.PB_STAR || null;  // пузыри-картинки растений в созвездии (вариант пузырей В) — {ключ: картинка}
   const lineName = p => { const l = lineOf(p.line); return p.line === 'body' || !l ? '' : ` · ${l.short}`; };
 
