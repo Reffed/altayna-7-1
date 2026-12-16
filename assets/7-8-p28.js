@@ -16,6 +16,7 @@
     { name: 'Имя покупателя', date: '01.12.2026', stars: 5, skin: 'Чувствительная', verified: false, photos: [],
       text: 'Пример короткого отзыва без отметки о покупке.' },
   ];
+  const SORTS = [['new', 'Сначала новые'], ['hi', 'Сначала высокая оценка'], ['lo', 'Сначала низкая оценка']];
   const KEY = 'alt2_reviews_mine';
   const mine = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
   const stars = (n, cls = '') => `<span class="p28-stars ${cls}" aria-label="Оценка ${n} из 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= Math.round(n) ? 'on' : ''}">★</i>`).join('')}</span>`;
@@ -57,7 +58,9 @@
       ${sample ? '<p class="p28-note">✎ Отзывов об этом средстве пока нет. Ниже — примеры, как будут выглядеть настоящие отзывы. Новые отзывы публикуются после проверки.</p>' : ''}
       <div class="p28-sum"><div class="p28-big"><b>${fmt(pa)}</b>${stars(pa)}<span>${sample ? 'по примерам' : `${n} ${word(n)}`}</span></div><ul class="p28-bars">${bars}</ul></div>
       <div class="p28-tools"><div class="p28-chips"><button class="chip on" data-f="all">Все</button><button class="chip" data-f="photo">С фото</button>${skins.map(s => `<button class="chip" data-f="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-        <label class="p28-sort">Сортировка <select id="p28Sort"><option value="new">Сначала новые</option><option value="hi">Сначала высокая оценка</option><option value="lo">Сначала низкая оценка</option></select></label></div>
+        <div class="p28-sort"><span id="p28SortL">Сортировка</span><div class="p28-dd" id="p28Sort">
+          <button type="button" class="chip p28-dd-b" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="p28SortL p28SortV"><span id="p28SortV">${SORTS[0][1]}</span><i aria-hidden="true">▾</i></button>
+          <ul class="p28-dd-m" role="listbox" tabindex="-1" hidden>${SORTS.map(([v, n], i) => `<li role="option" data-v="${v}" aria-selected="${!i}" tabindex="-1">${n}</li>`).join('')}</ul></div></div></div>
       <ul class="p28-list" id="p28List">${list()}</ul>
       <form class="p28-form panel" id="p28Form" hidden>
         <h3>Ваш отзыв о средстве «${esc(fullName(p, false))}»</h3>
@@ -75,7 +78,18 @@
     const redraw = () => { L.innerHTML = list(); };
     S.querySelector('.p28-chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return;
       f = b.dataset.f; S.querySelectorAll('.p28-chips .chip').forEach(x => x.classList.toggle('on', x === b)); redraw(); };
-    $('#p28Sort').onchange = e => { sort = e.target.value; redraw(); };
+    // сортировка — своё выпадающее меню в стиле сайта (вместо системного списка)
+    const dd = $('#p28Sort'), ddb = dd.querySelector('.p28-dd-b'), ddm = dd.querySelector('.p28-dd-m'), opts = [...ddm.children];
+    const ddOpen = on => { ddm.hidden = !on; ddb.setAttribute('aria-expanded', on); dd.classList.toggle('open', on);
+      if (on) (opts.find(o => o.getAttribute('aria-selected') === 'true') || opts[0]).focus(); };
+    const setSort = v => { sort = v; opts.forEach(o => o.setAttribute('aria-selected', o.dataset.v === v)); $('#p28SortV').textContent = SORTS.find(s => s[0] === v)[1]; redraw(); };
+    ddb.onclick = () => ddOpen(ddm.hidden);
+    ddm.onclick = e => { const o = e.target.closest('[data-v]'); if (!o) return; setSort(o.dataset.v); ddOpen(false); ddb.focus(); };
+    ddm.onkeydown = e => { const i = opts.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); opts[(i + (e.key === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length].focus(); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); document.activeElement.click(); }
+      else if (e.key === 'Escape' || e.key === 'Tab') { ddOpen(false); if (e.key === 'Escape') ddb.focus(); } };
+    document.addEventListener('click', e => { if (!dd.contains(e.target)) ddOpen(false); });
     $('#p28Write').onclick = () => { F.hidden = false; F.scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#p28Name').focus({ preventScroll: true }); };
     $('#p28Cancel').onclick = () => { F.hidden = true; };
     // фото: уменьшаем до 900 px, чтобы поместилось в браузере
@@ -91,7 +105,7 @@
         text: $('#p28Text').value.trim(), photos: pics, verified: bought, date: new Date().toLocaleDateString('ru-RU') };
       const all = mine(); all.unshift(r);
       try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (err) { r.photos = []; all[0] = r; localStorage.setItem(KEY, JSON.stringify(all)); }
-      F.reset(); pics = []; $('#p28Prev').innerHTML = ''; F.hidden = true; f = 'all'; sort = 'new'; $('#p28Sort').value = 'new';
+      F.reset(); pics = []; $('#p28Prev').innerHTML = ''; F.hidden = true; f = 'all'; setSort('new');
       S.querySelectorAll('.p28-chips .chip').forEach((x, i) => x.classList.toggle('on', !i)); redraw();
       toast('Спасибо! Отзыв отправлен на проверку'); L.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     // фото крупно
