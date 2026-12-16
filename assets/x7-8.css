@@ -105,3 +105,11 @@ svg.ic-arr { display: inline-block; width: .9em; height: .9em; vertical-align: -
   .crumbs { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; padding-bottom: 4px; }
   .sticky-buy b { white-space: normal; overflow: visible; text-overflow: clip; }
 }
+
+/* п.25 (2026-12-16) Б «Цена + итог»: при 2+ шт. — «за 1 шт.» у цены и строка «Итого» под ней; длинные суммы переносятся, не обрезаются */
+.p25-box { min-width: 0; }
+.p25-unit { font-size: .9rem; font-weight: 400; color: var(--ink-dim); margin-left: 6px; white-space: nowrap; }
+.p25-sum { margin: 6px 0 0; font-size: 1rem; line-height: 1.35; color: var(--ink); animation: p25in .3s ease; }
+.p25-sum b { font-weight: 700; white-space: nowrap; }
+@keyframes p25in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .p25-sum { animation: none; } }
