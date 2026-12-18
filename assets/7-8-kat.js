@@ -32,6 +32,7 @@
     { id: 'candle', name: 'Ароматические свечи', photo: 'img/gp-svecha-katun-1.webp', about: 'Свечи с ароматами алтайских мест.' },
     { id: 'hair', name: 'Уход за волосами', about: 'Шампуни и бальзамы.' },       // появятся товары с cat:'hair' — раздел покажется сам
     { id: 'shower', name: 'Душ и мыло', about: 'Гели для душа, твёрдое и жидкое мыло.' },
+    { id: 'other', name: 'Другое', about: 'Средства, для которых раздел ещё не указан.' },   // всегда последним; показывается, только если в нём есть товары
   ];
   const KINDS = { penka: 'Пенки для умывания', syv: 'Сыворотки', krem: 'Кремы для лица', eye: 'Для кожи вокруг глаз', ruki: 'Кремы для рук', nogi: 'Кремы для ног',
     hydro: 'Гидролаты', salt: 'Соль для ванны', candle: 'Свечи' };
@@ -118,7 +119,9 @@
   PRODUCTS.forEach(p => { if (p.kind === 'candle') p.noSkin = true; });   // свечи: в отзывах без типа кожи (p28)
   // вкладка «Состав» у товаров без INCI линеек: свой состав + срок/упаковка
   const p22 = window.p22Tab;
-  if (p22) window.p22Tab = (p, l) => p.sostav ? `<div class="kx-sost"><p>${p.sostav}</p>${p.extra ? `<p class="kx-extra">${p.extra}</p>` : ''}</div>` : p22(p, l);
+  const noSost = '<p class="p22-draft">✎ Состав готовит бренд</p>';   // нет ни INCI, ни растений линейки, ни своего состава (соль, новые товары)
+  if (p22) window.p22Tab = (p, l) => p.sostav ? `<div class="kx-sost"><p>${p.sostav}</p>${p.extra ? `<p class="kx-extra">${p.extra}</p>` : ''}</div>`
+    : (t => t.replace(/\s/g, '') === '<divclass="ingr"></div>' ? noSost : t)(p22(p, l));
 
   // растения гидролатов — в словарь созвездий (поиск и фильтр по растению)
   if (window.P15) {
@@ -135,18 +138,19 @@
 
   // ---------- общие помощники ----------
   const FACE_KINDS = ['penka', 'syv', 'krem', 'eye'];
-  const catOf = p => p.cat || (p.line === 'body' ? 'body' : LINES.some(l => l.id === p.line) ? 'face' : 'other');
+  // раздел товара; неизвестный (нет в CATS, опечатка) → «Другое», чтобы товар не пропал из каталога (стресс 2026-12-19)
+  const catOf = p => { const c = p.cat || (p.line === 'body' ? 'body' : LINES.some(l => l.id === p.line) ? 'face' : 'other'); return CATS.some(x => x.id === c) ? c : 'other'; };
   const kindX = p => p.kind || (FACE_KINDS.includes(p.id.split('-')[0]) ? p.id.split('-')[0] : p.type === 'hands' ? 'ruki' : p.type === 'feet' ? 'nogi' : 'other');
   const plantsX = p => window.P15 ? P15.plantsOf(p) : [];
   const plantName = k => (window.P15 && P15.PL[k] || [k])[0];
   const catName = id => (CATS.find(c => c.id === id) || { name: 'Другое' }).name;
   const faceLines = () => LINES.filter(l => l.id !== 'body' && PRODUCTS.some(p => p.line === l.id));
-  const cats = () => CATS.filter(c => PRODUCTS.some(p => catOf(p) === c.id));
+  const cats = () => CATS.filter((c, i) => CATS.findIndex(x => x.id === c.id) === i && PRODUCTS.some(p => catOf(p) === c.id)).sort((a, b) => (a.id === 'other') - (b.id === 'other'));   // повтор раздела в данных — один раз; «Другое» всегда в конце
   const nw = n => n + ' ' + numPl(n, ['средство', 'средства', 'средств']);
   const norm = s => String(s).toLowerCase().replace(/ё/g, 'е');
   const hay = p => norm([p.name, (lineOf(p.line) || {}).short, (lineOf(p.line) || {}).name, KINDS[kindX(p)], catName(catOf(p)), ...plantsX(p).map(plantName)].join(' '));
   const matchQ = (p, q) => !q || norm(q).split(/\s+/).filter(Boolean).every(w => hay(p).includes(w.length > 4 ? w.slice(0, -2) : w));
-  const ORDER = id => { const i = CATS.findIndex(c => c.id === id); return i < 0 ? 99 : i; };
+  const ORDER = id => { const i = id === 'other' ? -1 : CATS.findIndex(c => c.id === id); return i < 0 ? 99 : i; };
   const SORTS = { pop: 'Сначала хиты', new: 'Сначала новинки', cheap: 'Сначала дешевле', exp: 'Сначала дороже' };
   const sortList = (r, sort) => {
     const base = (a, b) => ORDER(catOf(a)) - ORDER(catOf(b)) || PRODUCTS.indexOf(a) - PRODUCTS.indexOf(b);

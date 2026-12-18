@@ -15,3 +15,7 @@ h1, h2, h3, h4, p, b, small, .title, .p-lead, .ingr > div, .line-name, .c15-prod
 @media (max-width: 420px) { .h12-draft .h12-dtag, .h12-draft .h12-ptag, .h12-dtag.h12-dtag, .h12-ptag.h12-ptag { position: static; display: inline-block; margin: 0 0 10px; } }
 /* нет файла фото → аккуратная заглушка вместо «битой» картинки */
 img.img-missing { object-fit: contain !important; background: var(--tint, #F3EEE6); }
+
+/* стресс 2026-12-19: корзина — длинное слово в названии/линейке без пробелов растягивало строку шире экрана (390/320) */
+.li > div { min-width: 0; }
+.li > div > a, .li > div > div { overflow-wrap: anywhere; }

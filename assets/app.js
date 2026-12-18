@@ -9,7 +9,7 @@ const store = {
 const $ = s => document.querySelector(s);
 const rub = n => n == null || isNaN(n) ? 'скоро' : n.toLocaleString('ru-RU') + '\u00a0₽';
 const byId = id => PRODUCTS.find(p => p.id === id);
-const lineOf = id => LINES.find(l => l.id === id) || (window.XLINES || []).find(l => l.id === id);
+const lineOf = id => LINES.find(l => l.id === id) || (window.XLINES || []).find(l => l.id === id) || { id, short: 'Алтайна', name: '', color: '#B08A4A', tint: '#F3ECDF', photo: '', bare: true, about: '✎ Описание раздела готовит бренд.', ingr: [] };
 const qs = new URLSearchParams(location.search);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const user = () => store.get('user', null);
