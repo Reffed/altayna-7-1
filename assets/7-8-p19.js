@@ -9,7 +9,7 @@
   const second = p => {
     if (p.hover) return { src: p.hover, studio: true };
     const gl = p.gallery || [], g = gl[1] || gl[0];
-    if (g) return { src: g[0], studio: true };
+    if (g) return { src: g[0], studio: g[2] !== 'cover', bg: g[2] && g[2] !== 'cover' ? g[2] : '' };   // g[2]: 'cover' | цвет полей | пусто
     const l = lineOf(p.line);
     return l && l.photo && l.photo !== p.img ? { src: l.photo, studio: false } : null;
   };
@@ -18,7 +18,7 @@
     const html = orig(p), s = second(p);
     if (!s) return html;
     return html.replace(/<a class="pic"([^>]*)>(<img[^>]*>)<\/a>/, (m, attrs, img) =>
-      `<a class="pic p19"${attrs}><span class="p19-strip">${img}<img class="p19-2${s.studio ? ' studio' : ''}" src="${s.src}" alt="" loading="lazy"></span><span class="p19-dots" aria-hidden="true"><i class="on"></i><i></i></span></a>`);
+      `<a class="pic p19"${attrs}><span class="p19-strip">${img}<img class="p19-2${s.studio ? ' studio' : ''}"${s.bg ? ` style="--sbg:${s.bg}"` : ''} src="${s.src}" alt="" loading="lazy"></span><span class="p19-dots" aria-hidden="true"><i class="on"></i><i></i></span></a>`);
   };
   // телефон: точки следят за листанием (карточки дорисовываются фильтрами — слушаем на документе)
   document.addEventListener('scroll', e => {

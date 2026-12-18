@@ -129,7 +129,7 @@ pages.product = function () {
   box.innerHTML = `
     <div class="gallery reveal">
       <div class="g-main"><img id="gMain" src="${p.img}" alt="${esc(p.name)}">${p.hit ? '<span class="tag">Хит</span>' : ''}</div>
-      <div class="g-thumbs"><button class="on" data-src="${p.img}"><img src="${p.img}" alt=""></button>${(p.gallery || []).map(([g, t]) => `<button class="studio" data-fit="studio" data-src="${g}" title="${t}"><img src="${g}" alt="${t}"></button>`).join('')}${l.bare ? '' : `<button data-src="${l.photo}"><img src="${l.photo}" alt="Линейка ${esc(l.short)}"></button>`}</div>
+      <div class="g-thumbs"><button class="on" data-src="${p.img}"><img src="${p.img}" alt=""></button>${(p.gallery || []).map(([g, t, f]) => f === 'cover' ? `<button data-src="${g}" title="${t}"><img src="${g}" alt="${t}"></button>` : `<button class="studio" data-fit="studio" data-src="${g}" title="${t}"${f ? ` data-bg="${f}" style="--sbg:${f}"` : ''}><img src="${g}" alt="${t}"></button>`).join('')}${l.bare ? '' : `<button data-src="${l.photo}"><img src="${l.photo}" alt="Линейка ${esc(l.short)}"></button>`}</div>
     </div>
     <div class="p-info reveal d1">
       <a class="eyebrow p-line" href="catalog.html?line=${l.id}" style="color:${l.color}">${l.short} · ${l.name}</a>

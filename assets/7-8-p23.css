@@ -20,7 +20,7 @@ html.p23-lock, html.p23-lock body { overflow: hidden; }
 .p23-lb.on { opacity: 1; visibility: visible; }
 .p23-stage { position: absolute; inset: 0; display: grid; place-items: center; padding: 72px 84px 64px; overflow: hidden; touch-action: none; }
 .p23-stage img { width: auto; height: auto; max-width: min(100%, calc(100vw - 168px)); max-height: calc(100vh - 136px); max-height: calc(100dvh - 136px); box-sizing: border-box; object-fit: contain; border-radius: 12px; cursor: zoom-in; transition: transform .25s; transform-origin: center; user-select: none; -webkit-user-drag: none; }
-.p23-lb.studio .p23-stage img { background: #fff; padding: 3%; }
+.p23-lb.studio .p23-stage img { background: var(--sbg, #fff); padding: 3%; }
 .p23-lb.zoomed .p23-stage img { cursor: zoom-out; transition: transform .08s; }
 .p23-lb .p23-arr { top: 50%; margin-top: -24px; width: 48px; height: 48px; }
 .p23-lb .p23-prev { left: 20px; } .p23-lb .p23-next { right: 20px; }

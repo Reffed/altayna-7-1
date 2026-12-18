@@ -163,3 +163,20 @@ html.day .kat-a #grid .card.kat-lit { box-shadow: 0 0 0 1px color-mix(in srgb, v
 .kat-ray { transform-origin: 50% 0; border-radius: 40px; background: linear-gradient(180deg, transparent, rgba(247, 184, 70, .55) 30%, rgba(255, 210, 120, .75) 52%, rgba(247, 184, 70, .4) 72%, transparent); filter: blur(5px); }
 .kat-ray::after { content: ''; position: absolute; left: 35%; width: 30%; top: 15%; bottom: 15%; border-radius: inherit; background: linear-gradient(180deg, transparent, rgba(255, 248, 225, .9), transparent); filter: blur(3px); }
 .kat-glint { width: 26px; height: 26px; filter: drop-shadow(0 0 4px rgba(240, 170, 50, .9)); background: radial-gradient(circle, #fff 0 16%, rgba(255, 200, 90, .95) 30%, transparent 64%); clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); }
+
+/* тексты новых товаров (2026-12-19): «Читать полностью» у свечей, пометка черновика, состав */
+.kx-story { margin: -4px 0 18px; }
+.kx-story > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: var(--gold, #c9a45c); font-weight: 600; list-style: none; padding: 4px 0; }
+.kx-story > summary::-webkit-details-marker { display: none; }
+.kx-story > summary::after { content: ''; width: 7px; height: 7px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+.kx-story[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.kx-story[open] > summary { margin-top: 2px; }
+.kx-story p { margin: 0 0 12px; line-height: 1.65; opacity: .92; }
+.kx-feat { margin: 4px 0 14px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.kx-feat li { padding-left: 18px; position: relative; line-height: 1.55; }
+.kx-feat li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold, #c9a45c); }
+.kx-close { font-style: italic; }
+.kx-skin { display: block; margin-top: 8px; font-size: .92em; opacity: .8; }
+.kx-draft { display: inline-block; margin: -6px 0 18px; padding: 4px 10px; border-radius: 8px; font-size: .85rem; background: rgba(201,164,92,.14); color: var(--gold, #c9a45c); }
+.kx-sost p { margin: 0 0 10px; line-height: 1.6; }
+.kx-extra { font-size: .9rem; opacity: .75; }

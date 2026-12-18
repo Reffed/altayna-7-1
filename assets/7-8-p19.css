@@ -2,7 +2,7 @@
 .card .pic.p19 { position: relative; }
 .p19-strip { display: block; position: relative; width: 100%; height: 100%; }
 .p19-strip > img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
-.p19-strip > img.studio { object-fit: contain; object-position: center; background: #fff; }
+.p19-strip > img.studio { object-fit: contain; object-position: center; background: var(--sbg, #fff); }
 .p19-dots { display: none; }
 
 @media (hover: hover) {

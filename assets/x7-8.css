@@ -90,12 +90,12 @@ svg.ic-arr { display: inline-block; width: .9em; height: .9em; vertical-align: -
 
 
 /* Галерея карточки: студийные фото бренда на белом — целиком, без обрезки (2026-12-14) */
-.p7 .g-main.studio { background: #fff; }
+.p7 .g-main.studio { background: var(--sbg, #fff); }
 .p7 .g-main.studio img { object-fit: contain; padding: 4%; }
 .g-thumbs { overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .g-thumbs::-webkit-scrollbar { display: none; }
 .g-thumbs button { flex: none; }
-.g-thumbs button.studio { background: #fff; }
+.g-thumbs button.studio { background: var(--sbg, #fff); }
 .g-thumbs button.studio img { object-fit: contain; padding: 4px; }
 
 /* 2026-12-16 «убери обрезку везде» (Кирилл): тексты не обрезаем многоточием и не ограничиваем числом строк — переносим целиком, ровность держат отступы */

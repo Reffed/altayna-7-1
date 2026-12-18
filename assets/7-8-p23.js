@@ -17,7 +17,7 @@
   };
   window.p23Init = (box, p) => {
     const main = box.querySelector('.g-main'), img = main.querySelector('img'), btns = [...box.querySelectorAll('.g-thumbs button')];
-    const S = btns.map(b => ({ src: b.dataset.src, alt: b.title || p.name, studio: b.dataset.fit === 'studio' })), n = S.length;
+    const S = btns.map(b => ({ src: b.dataset.src, alt: b.title || p.name, studio: b.dataset.fit === 'studio', bg: b.dataset.bg || '' })), n = S.length;
     let i = 0;
     main.classList.add('p23');
     main.insertAdjacentHTML('beforeend', (n > 1 ? `<button class="p23-arr p23-prev" aria-label="Предыдущее фото">${L}</button><button class="p23-arr p23-next" aria-label="Следующее фото">${R}</button><span class="p23-cnt"></span>` : '')
@@ -25,7 +25,7 @@
     const cnt = main.querySelector('.p23-cnt');
     const show = k => { i = (k + n) % n; const s = S[i];
       img.classList.add('p23-fade');
-      setTimeout(() => { img.src = s.src; img.alt = s.alt; main.classList.toggle('studio', s.studio); img.classList.remove('p23-fade'); }, 140);
+      setTimeout(() => { img.src = s.src; img.alt = s.alt; main.classList.toggle('studio', s.studio); main.style.setProperty('--sbg', s.bg || '#fff'); img.classList.remove('p23-fade'); }, 140);
       btns.forEach((b, j) => b.classList.toggle('on', j === i));
       btns[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
       if (cnt) cnt.textContent = `${i + 1} / ${n}`; };
@@ -38,7 +38,7 @@
     let lb, lbImg, lbCnt, z = 1, px = 0, py = 0;
     const apply = () => { lbImg.style.transform = `translate(${px}px, ${py}px) scale(${z})`; lb.classList.toggle('zoomed', z > 1); };
     const reset = () => { z = 1; px = py = 0; apply(); };
-    const lbShow = k => { show(k); const s = S[i]; lbImg.src = s.src; lbImg.alt = s.alt; lb.classList.toggle('studio', s.studio); if (lbCnt) lbCnt.textContent = `${i + 1} / ${n}`; reset(); };
+    const lbShow = k => { show(k); const s = S[i]; lbImg.src = s.src; lbImg.alt = s.alt; lb.classList.toggle('studio', s.studio); lb.style.setProperty('--sbg', s.bg || '#fff'); if (lbCnt) lbCnt.textContent = `${i + 1} / ${n}`; reset(); };
     const close = () => { lb.classList.remove('on'); document.documentElement.classList.remove('p23-lock'); document.removeEventListener('keydown', key); };
     const key = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight' && n > 1) lbShow(i + 1); else if (e.key === 'ArrowLeft' && n > 1) lbShow(i - 1); };
     function open() {
