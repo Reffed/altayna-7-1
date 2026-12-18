@@ -15,11 +15,11 @@
 
   // ---------- «линейки» новых категорий: только для цвета/подписи карточки и страницы товара; в LINES не входят ----------
   window.XLINES = [
-    { id: 'hydro', short: 'Гидролаты', name: 'цветочные и хвойные воды для лица и волос', color: '#3F8F80', tint: '#E2F3EF', photo: 'img/pb-zizifora.webp', bare: true,
+    { id: 'hydro', short: 'Гидролаты', name: 'цветочные и хвойные воды для лица и волос', color: '#3F8F80', tint: '#E2F3EF', photo: 'img/gp-hydro-zizifora-1.webp', bare: true,
       about: 'Гидролаты из алтайских цветов и хвои: освежают и тонизируют кожу лица, ухаживают за волосами.', ingr: [] },
     { id: 'salt', short: 'Соль для ванны', name: 'соль лечебного озера', color: '#6E84AA', tint: '#E8EDF5', photo: IMG_SALT, bare: true,
       about: 'Соль лечебного озера — с лечебной грязью, экстрактами, сухоцветами и молоком. Новая упаковка — скоро.', ingr: [] },
-    { id: 'candle', short: 'Свечи', name: 'ароматические свечи для дома', color: '#A8743F', tint: '#F6ECE2', photo: IMG_CANDLE, bare: true,
+    { id: 'candle', short: 'Свечи', name: 'ароматические свечи для дома', color: '#A8743F', tint: '#F6ECE2', photo: 'img/gp-svecha-katun-1.webp', bare: true,
       about: 'Ароматы алтайских мест: Катунь, Уймонская долина, Чарышский лес, гора Бабырган.', ingr: [] },
   ];
 
@@ -27,25 +27,25 @@
   const CATS = window.CATS = [
     { id: 'face', name: 'Уход за лицом', photo: 'img/norm-skin.webp', about: 'Пенки, сыворотки и кремы трёх линеек — подберите уход под свой тип кожи.' },
     { id: 'body', name: 'Уход за телом', photo: 'img/telo.webp', about: 'Кремы для рук и ног с маслами ши, кокоса и виноградной косточки и экстрактами алтайских растений.' },
-    { id: 'hydro', name: 'Гидролаты', photo: 'img/pb-zizifora.webp', about: 'Цветочные и хвойные воды алтайских растений — для лица и волос.' },
+    { id: 'hydro', name: 'Гидролаты', photo: 'img/gp-hydro-zizifora-1.webp', about: 'Цветочные и хвойные воды алтайских растений — для лица и волос.' },
     { id: 'salt', name: 'Соль для ванны', photo: IMG_SALT, about: 'Соль лечебного озера в новых форматах — скоро в продаже.' },
-    { id: 'candle', name: 'Ароматические свечи', photo: IMG_CANDLE, about: 'Свечи с ароматами алтайских мест.' },
+    { id: 'candle', name: 'Ароматические свечи', photo: 'img/gp-svecha-katun-1.webp', about: 'Свечи с ароматами алтайских мест.' },
     { id: 'hair', name: 'Уход за волосами', about: 'Шампуни и бальзамы.' },       // появятся товары с cat:'hair' — раздел покажется сам
     { id: 'shower', name: 'Душ и мыло', about: 'Гели для душа, твёрдое и жидкое мыло.' },
   ];
   const KINDS = { penka: 'Пенки для умывания', syv: 'Сыворотки', krem: 'Кремы для лица', eye: 'Для кожи вокруг глаз', ruki: 'Кремы для рук', nogi: 'Кремы для ног',
     hydro: 'Гидролаты', salt: 'Соль для ванны', candle: 'Свечи' };
 
-  // ---------- новые товары (названия — с витрины glavparfumer.ru; цены условные, объёмы и тексты ждём от бренда) ----------
+  // ---------- новые товары (гидролаты и свечи: названия, фото (по 2), цена 450 ₽ и объём — с glavparfumer.ru/shop/altayna, 2026-12-19; соль — заглушки, ждём от бренда) ----------
   const NEW = [
-    { id: 'hydro-yablonya', cat: 'hydro', kind: 'hydro', line: 'hydro', name: 'Гидролат из цветов дикой алтайской яблони', price: 590, img: 'img/pb-yablonya.webp', plants: ['yablonya'] },
-    { id: 'hydro-zizifora', cat: 'hydro', kind: 'hydro', line: 'hydro', name: 'Гидролат из цветов алтайской зизифоры', price: 590, img: 'img/pb-zizifora.webp', plants: ['zizifora'] },
-    { id: 'hydro-cheryomuha', cat: 'hydro', kind: 'hydro', line: 'hydro', name: 'Гидролат из цветов алтайской черёмухи', price: 590, img: 'img/pb-cheryomuha.webp', plants: ['cheryomuha'] },
-    { id: 'hydro-pihta', cat: 'hydro', kind: 'hydro', line: 'hydro', name: 'Гидролат из хвои алтайской пихты', price: 590, img: 'img/pb-pihta.webp', plants: ['pihta'] },
-    { id: 'svecha-katun', cat: 'candle', kind: 'candle', line: 'candle', name: 'Свеча ароматическая «Дым над Катунью»', price: 1290, img: IMG_CANDLE },
-    { id: 'svecha-uymon', cat: 'candle', kind: 'candle', line: 'candle', name: 'Свеча ароматическая «Цветущий Уймон»', price: 1290, img: IMG_CANDLE },
-    { id: 'svecha-charysh', cat: 'candle', kind: 'candle', line: 'candle', name: 'Свеча ароматическая «Чарышский лес»', price: 1290, img: IMG_CANDLE },
-    { id: 'svecha-babyrgan', cat: 'candle', kind: 'candle', line: 'candle', name: 'Свеча ароматическая «Осенний Бабырган»', price: 1290, img: IMG_CANDLE },
+    { id: 'hydro-yablonya', cat: 'hydro', kind: 'hydro', line: 'hydro', name: 'Гидролат из цветов дикой алтайской яблони', vol: '95 мл', price: 450, img: 'img/gp-hydro-yablonya-1.webp', gallery: [['img/gp-hydro-yablonya-2.webp', 'Флакон']], plants: ['yablonya'] },
+    { id: 'hydro-zizifora', cat: 'hydro', kind: 'hydro', line: 'hydro', name: 'Гидролат из цветов алтайской зизифоры', vol: '95 мл', price: 450, img: 'img/gp-hydro-zizifora-1.webp', gallery: [['img/gp-hydro-zizifora-2.webp', 'Флакон']], plants: ['zizifora'] },
+    { id: 'hydro-cheryomuha', cat: 'hydro', kind: 'hydro', line: 'hydro', name: 'Гидролат из цветов алтайской черёмухи', vol: '95 мл', price: 450, img: 'img/gp-hydro-cheryomuha-1.webp', gallery: [['img/gp-hydro-cheryomuha-2.webp', 'Флакон']], plants: ['cheryomuha'] },
+    { id: 'hydro-pihta', cat: 'hydro', kind: 'hydro', line: 'hydro', name: 'Гидролат из хвои алтайской пихты', vol: '95 мл', price: 450, img: 'img/gp-hydro-pihta-1.webp', gallery: [['img/gp-hydro-pihta-2.webp', 'Флакон']], plants: ['pihta'] },
+    { id: 'svecha-katun', cat: 'candle', kind: 'candle', line: 'candle', name: 'Свеча ароматическая «Дым над Катунью»', vol: '100 мл', price: 450, img: 'img/gp-svecha-katun-1.webp', gallery: [['img/gp-svecha-katun-2.webp', 'Свеча и коробка']]},
+    { id: 'svecha-uymon', cat: 'candle', kind: 'candle', line: 'candle', name: 'Свеча ароматическая «Цветущий Уймон»', vol: '100 мл', price: 450, img: 'img/gp-svecha-uymon-1.webp', gallery: [['img/gp-svecha-uymon-2.webp', 'Свеча и коробка']]},
+    { id: 'svecha-charysh', cat: 'candle', kind: 'candle', line: 'candle', name: 'Свеча ароматическая «Чарышский лес»', vol: '100 мл', price: 450, img: 'img/gp-svecha-charysh-1.webp', gallery: [['img/gp-svecha-charysh-2.webp', 'Свеча и коробка']]},
+    { id: 'svecha-babyrgan', cat: 'candle', kind: 'candle', line: 'candle', name: 'Свеча ароматическая «Осенний Бабырган»', vol: '100 мл', price: 450, img: 'img/gp-svecha-babyrgan-1.webp', gallery: [['img/gp-svecha-babyrgan-2.webp', 'Свеча и коробка']]},
     { id: 'sol-gryaz', cat: 'salt', kind: 'salt', line: 'salt', name: 'Соль для ванны с лечебной грязью', price: null, soon: true, img: IMG_SALT },
     { id: 'sol-gryaz-ekstr', cat: 'salt', kind: 'salt', line: 'salt', name: 'Соль для ванны с лечебной грязью и экстрактами', price: null, soon: true, img: IMG_SALT },
     { id: 'sol-suhocvety', cat: 'salt', kind: 'salt', line: 'salt', name: 'Соль озёрная с сухоцветами', price: null, soon: true, img: IMG_SALT },
