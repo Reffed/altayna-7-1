@@ -29,7 +29,10 @@
     if (!p) return;
     const real = (window.REVIEWS || []).filter(r => r.id === p.id);
     const sample = !real.length;
-    const pub = sample ? SAMPLE.map(r => ({ ...r, photos: r.photos.map(f => f === 'PHOTO' ? p.img : f), sample: true })) : real;
+    const noSkin = !!p.noSkin;   // товар не для кожи (свечи) — без типа кожи в отзывах, фильтрах и форме
+    const pub = (sample ? SAMPLE.map(r => ({ ...r, photos: r.photos.map(f => f === 'PHOTO' ? p.img : f), sample: true,
+      text: noSkin && r.reply ? 'Пример отзыва: так будет выглядеть отзыв покупателя — впечатления об аромате и о том, как горит свеча.' : r.text })) : real)
+      .map(r => noSkin ? { ...r, skin: '' } : r);
     const n = real.length, a = avg(real);
     // ссылка под названием
     $('#product .p21-h, #product h1')?.insertAdjacentHTML('afterend', `<a class="p28-link" href="#reviews">${n ? `${stars(a)} <b>${fmt(a)}</b> · ${n} ${word(n)}` : 'Отзывы покупателей ↓'}</a>`);
@@ -66,7 +69,7 @@
         <h3>Ваш отзыв о средстве «${esc(fullName(p, false))}»</h3>
         <fieldset class="p28-rate"><legend>Оценка</legend><div class="p28-st">${[5, 4, 3, 2, 1].map(s => `<input type="radio" name="st" id="st${s}" value="${s}" ${s === 5 ? 'checked' : ''}><label for="st${s}" title="${s} из 5">★</label>`).join('')}</div></fieldset>
         <label for="p28Name">Имя</label><input id="p28Name" required maxlength="60" value="${esc(user()?.name || '')}">
-        <label for="p28Skin">Тип кожи</label><select id="p28Skin"><option value="">Не указывать</option>${SKIN.map(s => `<option>${s}</option>`).join('')}</select>
+        ${noSkin ? '' : `<label for="p28Skin">Тип кожи</label><select id="p28Skin"><option value="">Не указывать</option>${SKIN.map(s => `<option>${s}</option>`).join('')}</select>`}
         <label for="p28Text">Отзыв</label><textarea id="p28Text" required minlength="10" maxlength="2000" rows="5" placeholder="Что понравилось, что нет, какой результат"></textarea>
         <label for="p28Ph">Фото (до 5)</label><input id="p28Ph" type="file" accept="image/*" multiple><div class="p28-prev" id="p28Prev"></div>
         <p class="p28-rules">Отзыв появится на сайте после проверки. Мы не меняем текст отзыва, но можем не опубликовать оскорбления и рекламу.</p>
@@ -101,7 +104,7 @@
       $('#p28Prev').innerHTML = pics.map(s => `<img src="${s}" alt="">`).join(''); };
     F.onsubmit = e => { e.preventDefault();
       const u = user(), bought = !!u?.orders?.some(o => (o.items || []).includes(p.id));
-      const r = { id: p.id, name: $('#p28Name').value.trim(), stars: +F.querySelector('[name=st]:checked').value, skin: $('#p28Skin').value,
+      const r = { id: p.id, name: $('#p28Name').value.trim(), stars: +F.querySelector('[name=st]:checked').value, skin: noSkin ? '' : $('#p28Skin').value,
         text: $('#p28Text').value.trim(), photos: pics, verified: bought, date: new Date().toLocaleDateString('ru-RU') };
       const all = mine(); all.unshift(r);
       try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (err) { r.photos = []; all[0] = r; localStorage.setItem(KEY, JSON.stringify(all)); }

@@ -115,6 +115,7 @@
    }
   };
   Object.keys(TXT).forEach(id => { const p = byId(id); if (p) Object.assign(p, TXT[id]); });
+  PRODUCTS.forEach(p => { if (p.kind === 'candle') p.noSkin = true; });   // свечи: в отзывах без типа кожи (p28)
   // вкладка «Состав» у товаров без INCI линеек: свой состав + срок/упаковка
   const p22 = window.p22Tab;
   if (p22) window.p22Tab = (p, l) => p.sostav ? `<div class="kx-sost"><p>${p.sostav}</p>${p.extra ? `<p class="kx-extra">${p.extra}</p>` : ''}</div>` : p22(p, l);
