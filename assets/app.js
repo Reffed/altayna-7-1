@@ -7,9 +7,9 @@ const store = {
   set(k, v) { try { localStorage.setItem('alt2_' + k, JSON.stringify(v)); } catch (e) {} },
 };
 const $ = s => document.querySelector(s);
-const rub = n => n.toLocaleString('ru-RU') + '\u00a0₽';
+const rub = n => n == null || isNaN(n) ? 'скоро' : n.toLocaleString('ru-RU') + '\u00a0₽';
 const byId = id => PRODUCTS.find(p => p.id === id);
-const lineOf = id => LINES.find(l => l.id === id);
+const lineOf = id => LINES.find(l => l.id === id) || (window.XLINES || []).find(l => l.id === id);
 const qs = new URLSearchParams(location.search);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const user = () => store.get('user', null);
