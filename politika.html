@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
 <meta charset="utf-8">
-<script>(function(){var q=new URLSearchParams(location.search).get('mode'),s=null;try{s=localStorage.getItem('alt78_mode')}catch(e){}var h=(new Date().getUTCHours()+7)%24;var m=q||s||'day';document.documentElement.classList.add(m);})()</script>
+<script>(function(){var q=new URLSearchParams(location.search).get('mode'),s=null;try{var r=JSON.parse(localStorage.getItem('alt78_mode'));if(r&&r.till>Date.now()&&/^(day|night)$/.test(r.m))s=r.m}catch(e){}var h=(new Date().getUTCHours()+7)%24;var m=q||s||((h>=7&&h<20)?'day':'night');document.documentElement.classList.add(m);})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Политика обработки данных — Алтайна · День и ночь</title>

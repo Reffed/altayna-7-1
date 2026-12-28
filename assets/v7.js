@@ -7,11 +7,16 @@
   let btn;
   const label = () => { if (btn) btn.innerHTML = isDay() ? '<span class="ic">☾</span><span class="lbl">Ночь</span>' : '<span class="ic">☀</span><span class="lbl">День</span>'; };
   const apply = m => { html.classList.toggle('day', m === 'day'); html.classList.toggle('night', m !== 'day'); label(); };
-  const KEY = 'alt78_mode', save = m => { try { localStorage.setItem(KEY, m); } catch (e) {} };
-  // выбрали тему в другой вкладке или вернулись кнопкой «Назад» → показываем ту же
-  const sync = m => { if ((m === 'day' || m === 'night') && (m === 'day') !== isDay()) apply(m); };
-  addEventListener('storage', e => { if (e.key === KEY) sync(e.newValue); });
-  addEventListener('pageshow', e => { if (e.persisted) try { sync(localStorage.getItem(KEY)); } catch (e) {} });
+  const KEY = 'alt78_mode', H = 3600e3;
+  const auto = () => { const h = altaiNow()[0]; return h >= 7 && h < 20 ? 'day' : 'night'; };
+  const nextTurn = () => { const a = Date.now() + 7 * H, d = Math.floor(a / 864e5) * 864e5, h = (a - d) / H; return d + (h < 7 ? 7 : h < 20 ? 20 : 31) * H - 7 * H; };
+  const save = m => { try { localStorage.setItem(KEY, JSON.stringify({ m, till: nextTurn() })); } catch (e) {} };
+  const want = () => { try { const r = JSON.parse(localStorage.getItem(KEY)); if (r && r.till > Date.now() && (r.m === 'day' || r.m === 'night')) return r.m; } catch (e) {} return auto(); };
+  const clock = () => { const [h, m] = altaiNow(); return `Сейчас на Алтае <b>${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}</b> — ${auto() === 'day' ? 'день ☀' : 'ночь ☾'}`; };
+  // другая вкладка, «Назад», возврат на страницу, наступили 7:00 или 20:00 → показываем нужную тему
+  const sync = () => { if (!Q.has('mode') && (want() === 'day') !== isDay()) apply(want()); const c = document.querySelector('.altai-time'); if (c) c.innerHTML = clock(); };
+  addEventListener('storage', e => { if (e.key === KEY) sync(); });
+  addEventListener('pageshow', sync); document.addEventListener('visibilitychange', () => document.hidden || sync()); setInterval(sync, 20000);
 
   function switchTo(m) {
     if (!document.startViewTransition || still) return apply(m);
@@ -33,9 +38,8 @@
     const hero = document.querySelector('.hero');
     if (hero) {
       hero.querySelector('.aurora')?.insertAdjacentHTML('afterend', '<div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>');
-      const [h, m] = altaiNow(), dayThere = h >= 7 && h < 20;
       hero.querySelector('.lead')?.insertAdjacentHTML('afterend',
-        `<p class="altai-time">Сейчас на Алтае <b>${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}</b> — ${dayThere ? 'день ☀' : 'ночь ☾'}. Сайт живёт по алтайскому времени.</p>`);
+        `<p class="altai-time">${clock()}</p>`);
     }
   });
 })();
