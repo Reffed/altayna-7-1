@@ -19,3 +19,5 @@ img.img-missing { object-fit: contain !important; background: var(--tint, #F3EEE
 /* стресс 2026-12-19: корзина — длинное слово в названии/линейке без пробелов растягивало строку шире экрана (390/320) */
 .li > div { min-width: 0; }
 .li > div > a, .li > div > div { overflow-wrap: anywhere; }
+/* цифры: в Cormorant по умолчанию старинные, «1» выглядит как римская I → везде обычные (Кирилл, 2026-12-28) */
+body, button, input, select, textarea { font-variant-numeric: lining-nums; }
