@@ -100,7 +100,7 @@ function layout() {
     <div><h4>Магазин</h4>${LINES.map(l => `<a href="catalog.html?line=${l.id}">${l.short}</a>`).join('')}</div>
     <div><h4>Журнал</h4><a href="journal.html">Все статьи</a><a href="index.html#map">Карта Алтая</a><a href="article.html?id=tour">Как поехать самому</a></div>
     <div><h4>Контакты</h4><a href="mailto:info@алтайна.рф">info@алтайна.рф</a><a href="tel:+79831743434">+7 983 174-34-34</a><p style="font-size:.85rem;margin-top:8px">Алтайский край, Первомайский район, с. Фирсово</p></div>
-  </div><div class="bottom">© 2026 Алтайна · демо-концепт сайта${typeof PHOTOS !== 'undefined' ? `<span class="credits"> · Фото Алтая — Алтайна</span>` : ''}</div></div></footer><div class="toast" id="toast"></div>`);
+  </div><nav class="pd-foot" aria-label="Документы"><a href="politika.html">Политика обработки данных</a><a href="soglasie-dannye.html">Согласие на обработку данных</a><a href="soglasie-rassylka.html">Согласие на рассылки</a></nav><div class="bottom">© 2026 Алтайна · демо-концепт сайта${typeof PHOTOS !== 'undefined' ? `<span class="credits"> · Фото Алтая — Алтайна</span>` : ''}</div></div></footer><div class="toast" id="toast"></div>`);
   cart.save(cart.items());
   const fixTop = () => { const h = document.querySelector('.header.float'); if (h) h.style.top = '0px'; };
   fixTop(); addEventListener('resize', fixTop);
@@ -244,6 +244,7 @@ const pages = {
         <label for="dl">Доставка</label><select id="dl"><option>Пункт выдачи Ozon</option><option>Пункт выдачи СДЭК</option><option>Пункт выдачи Яндекс Доставки</option><option>Курьер</option></select>
         <label for="ad">Город и адрес</label><input id="ad" required>
         <button class="btn" style="width:100%;margin-top:18px">Оформить заказ</button>
+        <p class="pd-note">Как мы храним и используем данные: <a href="politika.html" target="_blank" rel="noopener">Политика обработки данных</a></p>
         <p style="font-size:.8rem;margin-top:10px">Демо: заказ сохранится только в этом браузере, оплата не проводится.</p></form>`;
       $('#useB')?.addEventListener('change', draw);
       $('#co').onsubmit = e => {
@@ -270,6 +271,7 @@ const pages = {
         <label for="rn">Имя</label><input id="rn" required placeholder="Анна">
         <label for="re">Email или телефон</label><input id="re" required placeholder="anna@mail.ru">
         <button class="btn" style="margin-top:18px">Войти</button>
+        <p class="pd-note">Как мы храним и используем данные: <a href="politika.html" target="_blank" rel="noopener">Политика обработки данных</a></p>
         <p style="font-size:.8rem;margin-top:10px">Демо: данные хранятся только в вашем браузере. На настоящем сайте — вход по коду из SMS.</p></form>
         <div class="bonus-card"><div class="eyebrow" style="color:#FFE2A6">Бонусная программа</div><div class="big">${WELCOME}</div><p>${numPl(WELCOME, ['бонус', 'бонуса', 'бонусов'])} сразу после регистрации</p><p style="opacity:.85;font-size:.92rem">1 бонус = 1 ₽. Бонусами можно оплатить до 25% заказа.</p></div></div>`;
       $('#reg').onsubmit = e => { e.preventDefault(); store.set('user', { name: $('#rn').value.trim(), login: $('#re').value.trim(), phone: '', bonus: WELCOME, spent: 0, orders: [], since: new Date().toLocaleDateString('ru-RU') }); location.reload(); };
@@ -284,10 +286,10 @@ const pages = {
         <a class="btn ghost small" href="catalog.html">Потратить бонусы</a></div></div>`;
     const T = {
       orders: () => u.orders.length ? `<table><tr><th>Заказ</th><th>Дата</th><th>Сумма</th><th>Бонусы</th><th>Статус</th></tr>${u.orders.map(o => `<tr><td>${o.no}</td><td>${o.date}</td><td>${rub(o.total)}</td><td>${o.used ? '−' + o.used + ' / ' : ''}+${o.earned}</td><td>${o.status}</td></tr>`).join('')}</table>` : `<p>Заказов пока нет.</p><a class="btn small" href="catalog.html">В каталог</a>`,
-      profile: () => `<p><b>${esc(u.name)}</b><br>${esc(u.login)}<br>С нами с ${u.since}</p><button class="btn ghost small" id="out" style="border:1px solid var(--line)">Выйти</button>`,
+      profile: () => `<p><b>${esc(u.name)}</b><br>${esc(u.login)}<br>С нами с ${u.since}</p><div id="pdProf"></div><button class="btn ghost small" id="out" style="border:1px solid var(--line)">Выйти</button>`,
       rules: () => `<p>• ${bonW(WELCOME)} за регистрацию.<br>• Кешбэк: ${LEVELS.map(l => `«${l.name}» — ${l.pct}%${l.from ? ` от ${rub(l.from)} покупок` : ''}`).join(', ')}.<br>• 1 бонус = 1 ₽, до 25% заказа.<br>• Приведи друга — по ${bonW(WELCOME)} вам обоим.<br>• Бесплатная доставка от ${rub(FREE_SHIP)}.</p>`,
     };
-    const show = t => { $('#tab').innerHTML = T[t](); $('#tabs').querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b.dataset.t === t)); const o = $('#out'); if (o) o.onclick = () => { store.set('user', null); location.reload(); }; };
+    const show = t => { $('#tab').innerHTML = T[t](); $('#tabs').querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b.dataset.t === t)); window.pdProfile?.(); const o = $('#out'); if (o) o.onclick = () => { store.set('user', null); location.reload(); }; };
     $('#tabs').onclick = e => e.target.dataset.t && show(e.target.dataset.t);
     show('orders');
   },

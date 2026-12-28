@@ -73,6 +73,7 @@
         <label for="p28Text">Отзыв</label><textarea id="p28Text" required minlength="10" maxlength="2000" rows="5" placeholder="Что понравилось, что нет, какой результат"></textarea>
         <label for="p28Ph">Фото (до 5)</label><input id="p28Ph" type="file" accept="image/*" multiple><div class="p28-prev" id="p28Prev"></div>
         <p class="p28-rules">Отзыв появится на сайте после проверки. Мы не меняем текст отзыва, но можем не опубликовать оскорбления и рекламу.</p>
+        <p class="pd-note">Как мы храним и используем данные: <a href="politika.html" target="_blank" rel="noopener">Политика обработки данных</a></p>
         <div class="p28-fbtn"><button class="btn">Отправить на проверку</button><button type="button" class="btn ghost" id="p28Cancel">Отмена</button></div>
       </form></section>`;
     const after = document.querySelector('.p27-cmp') || document.querySelector('section.ritual') || $('#product');

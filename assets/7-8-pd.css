@@ -1,0 +1,19 @@
+/* Персональные данные: документы, ссылки у форм, необязательные поля профиля */
+.pd-doc { max-width: 860px; padding-bottom: 80px; overflow-wrap: anywhere; }
+.pd-doc h1 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem); text-wrap: balance; }
+.pd-nav { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0 0 20px; }
+.pd-nav a { padding: 8px 0; font-weight: 600; text-decoration: none; border-bottom: 2px solid transparent; }
+.pd-nav a:hover, .pd-nav [aria-current] { border-color: var(--gold); }
+.pd-draft { margin: 0 0 28px; padding: 12px 16px; border: 1px dashed var(--gold); border-radius: 12px; font-size: .92rem; }
+.pd-text h2 { font-size: clamp(1.4rem, 1.2rem + .9vw, 1.9rem); margin: 38px 0 12px; }
+.pd-text h3 { font: 700 1.05rem/1.4 var(--body); margin: 24px 0 8px; }
+.pd-text p, .pd-text ul { margin: 0 0 12px; line-height: 1.65; }
+.pd-text ul { padding-left: 1.3em; } .pd-text li + li { margin-top: 5px; }
+.pd-text [id] { scroll-margin-top: 110px; } .pd-text :target { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.pd-note { font-size: .85rem; line-height: 1.45; margin: 12px 0 0; }
+.pd-foot { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 34px; font-size: .88rem; } .pd-foot a { padding: 6px 0; } .pd-foot + .bottom { margin-top: 16px; }
+.pd-opt { border-top: 1px solid var(--line); margin: 20px 0 0; padding: 18px 0 0; } .pd-opt h3 { margin: 0 0 4px; font: 700 1rem/1.4 var(--body); } .pd-opt > p { margin: 0; font-size: .9rem; }
+.pd-opt .pd-row { display: flex; flex-wrap: wrap; gap: 0 12px; } .pd-opt .pd-row > div { flex: 1 1 130px; min-width: 0; }
+.pd-opt .check { align-items: flex-start; line-height: 1.45; } .pd-opt .check input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; }
+.pd-opt .pd-err { margin-top: 10px; font-weight: 600; } .pd-opt .pd-err:empty { display: none; }
+.pd-opt .btn { margin-top: 14px; } #pdProf { margin-bottom: 22px; }
