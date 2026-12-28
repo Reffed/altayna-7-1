@@ -241,7 +241,7 @@ const pages = {
         <div class="note">${u ? `Начислим <b>${earn}</b> ${numPl(earn, ['бонус', 'бонуса', 'бонусов'])} (уровень «${levelOf(u.spent).name}», ${pct}%)` : `<a href="account.html">Войдите</a> — получите ${bonW(WELCOME)} и кешбэк от 5%`}${sum < FREE_SHIP ? `<br>До бесплатной доставки: ${rub(FREE_SHIP - sum)}` : ''}</div>
         <label for="n">Имя</label><input id="n" required value="${esc(u?.name || '')}">
         <label for="ph">Телефон</label><input id="ph" type="tel" required placeholder="+7" value="${esc(u?.phone || '')}">
-        <label for="dl">Доставка</label><select id="dl"><option>Пункт выдачи СДЭК</option><option>Пункт выдачи Яндекс Доставки</option><option>Почта России</option><option>Курьер</option></select>
+        <label for="dl">Доставка</label><select id="dl"><option>Пункт выдачи Ozon</option><option>Пункт выдачи СДЭК</option><option>Пункт выдачи Яндекс Доставки</option><option>Курьер</option></select>
         <label for="ad">Город и адрес</label><input id="ad" required>
         <button class="btn" style="width:100%;margin-top:18px">Оформить заказ</button>
         <p style="font-size:.8rem;margin-top:10px">Демо: заказ сохранится только в этом браузере, оплата не проводится.</p></form>`;
